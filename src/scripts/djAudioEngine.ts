@@ -120,6 +120,35 @@ class DjAudioEngine {
     ];
   }
 
+  getDefaultSnapshot(): EngineSnapshot {
+    const nyeIndex = Math.max(
+      0,
+      this.tracks.findIndex((t) => t.id === '2026-12-31')
+    );
+    const tk = this.tracks[0];
+    return {
+      tracks: this.tracks,
+      loaded: [0, nyeIndex],
+      targetDeck: 0,
+      playing: [false, false],
+      anyPlaying: false,
+      muted: false,
+      pausedByMute: [false, false],
+      pitch: [0, 0],
+      synced: [false, false],
+      faders: [0.88, 0.88],
+      xfade: -0.45,
+      eq: [
+        { gain: 0.74, hi: 0.5, mid: 0.5, low: 0.5, color: 0.5 },
+        { gain: 0.74, hi: 0.5, mid: 0.5, low: 0.5, color: 0.5 },
+      ],
+      master: 0.8,
+      padMode: ['cue', 'cue'],
+      lastCue: [-1, -1],
+      activeLabel: `${tk.dateShort} · ${tk.songTitle}`,
+    };
+  }
+
   getSnapshot(): EngineSnapshot {
     const anyPlaying = this.playing[0] || this.playing[1];
     const activeIdx = this.playing[0]

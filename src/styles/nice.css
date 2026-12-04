@@ -342,6 +342,9 @@ html:has(.console-hero-lock) body {
 
 .dj-disc {
   flex: 0 0 132px;
+  max-width: 132px;
+  min-width: 0;
+  overflow: hidden;
   min-height: 3.85rem;
   padding: 0.42rem 0.58rem;
   background: var(--bg);
@@ -1568,9 +1571,12 @@ html:has(.console-hero-lock) body {
   }
 
   .dj-disc {
-    flex: 0 0 92px;
+    flex: 0 0 88px;
+    max-width: 88px;
+    min-width: 0;
+    overflow: hidden;
     min-height: 3.35rem;
-    padding: 0.34rem 0.48rem;
+    padding: 0.34rem 0.45rem;
     gap: 0.06rem;
   }
 

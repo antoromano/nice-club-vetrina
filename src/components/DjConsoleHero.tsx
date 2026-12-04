@@ -741,7 +741,7 @@ export function DjConsoleHero({
   const knobMark = lightKnob ? '#1b1b1e' : '#FFFFFF';
   const px = clamp(size, 300, 1700);
 
-  const [snap, setSnap] = React.useState<EngineSnapshot>(() => djEngine.getSnapshot());
+  const [snap, setSnap] = React.useState<EngineSnapshot>(() => djEngine.getDefaultSnapshot());
   const lib = snap.tracks.length ? snap.tracks : tracks;
   const { loaded, targetDeck, playing, muted, pitch, synced, faders, xfade, eq, master, padMode, lastCue } = snap;
 
@@ -783,7 +783,8 @@ export function DjConsoleHero({
   const jogInertia = React.useRef<[number, number]>([0, 0]);
   const jogVelSample = React.useRef<{ ang: number; t: number; v: number }>({ ang: 0, t: 0, v: 0 });
 
-  React.useEffect(() => {
+  useIsoLayoutEffect(() => {
+    setSnap(djEngine.getSnapshot());
     return djEngine.subscribe((next) => setSnap(next));
   }, []);
 
