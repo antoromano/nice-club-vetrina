@@ -1,24 +1,38 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/base.css';
 import '../styles/nice.css';
-import { telHref, whatsappDefaultUrl } from '../data/site';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig, telHref, whatsappDefaultUrl } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  consoleLock?: boolean;
 }
 
 const {
-  title = 'NICE | AN UNUSUAL CLUB Acri (CS) — Capodanno 2027',
-  description = 'NICE | Unusual Club ad Acri (CS), Via Aldo Moro 171: Capodanno 2027 (apertura veglione ore 01:00), prevendite da € 30,00 con cocktail Premium e tavoli riservati. Aperti ogni Venerdì e Sabato dalle 22:00 alle 03:00.',
+  title = 'NICE | AN UNUSUAL CLUB Acri (CS) · Console & Capodanno 2027',
+  description = 'NICE | Unusual Club ad Acri (CS), Via Aldo Moro 171: Console DJ interattiva con le serate fino a Capodanno 2027, prevendite da € 30,00 con drink e tavoli esclusivi.',
+  consoleLock = false,
 } = Astro.props;
+
+const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang="it" class={consoleLock ? 'is-console-locked' : undefined}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <!-- La chrome superiore della Navbar resta sempre #09090b in entrambi gli schemi -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#09090b" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+    <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -30,6 +44,7 @@ const {
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <ClientRouter />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
@@ -37,7 +52,35 @@ const {
   <body>
     <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
 
-    <slot />
+    <div class:list={['app-shell', { 'app-shell--locked': consoleLock }]}>
+      <Navbar currentPath={currentPath} />
+
+      <div
+        class:list={['app-stage', { 'console-hero-lock': consoleLock }]}
+        transition:animate="fade"
+      >
+        <slot />
+      </div>
+
+      {!consoleLock && <Footer />}
+    </div>
+
+    <dialog id="legal-dialog" class="legal-dialog" aria-labelledby="legal-dialog-title">
+      <div class="legal-dialog__head">
+        <h2 id="legal-dialog-title" data-legal-title>Informativa Privacy</h2>
+        <button type="button" class="legal-dialog__close" data-legal-close aria-label="Chiudi finestra">
+          Chiudi
+        </button>
+      </div>
+      <div data-legal-body>
+        <p>
+          Titolare del trattamento: {siteConfig.legalItaly.ragioneSociale}, con sede in {siteConfig.legalItaly.indirizzo}.
+        </p>
+        <p>
+          Questo sito vetrina non utilizza database interni né cookie di profilazione. I dati inseriti nel modulo di richiesta vengono utilizzati esclusivamente per preparare il messaggio diretto verso WhatsApp (+39 389 144 4555) o l’eventuale servizio di recapito configurato dal titolare per gestire prevendite e prenotazioni tavoli.
+        </p>
+      </div>
+    </dialog>
 
     <div class="mobile-bar" role="region" aria-label="Azioni rapide mobile">
       <a class="button button--dark" href={telHref} aria-label="Chiama +39 389 144 4555">Chiama</a>

@@ -7,11 +7,11 @@ const formMode = formEndpoint ? 'form-formspree' : 'whatsapp-and-phone';
 
 <section id="offerte" class="offers">
   <div class="wrap grid offers__intro">
-    <h2 class="offers__heading" data-reveal style="--i: 0">
+    <h1 class="offers__heading">
       Prevendite e tavoli
-    </h2>
-    <p class="offers__sub" data-reveal style="--i: 1">
-      Acquista la tua prevendita da € 30,00 o scegli un pacchetto tavolo riservato. Personalizza la richiesta con bottiglie aggiuntive.
+    </h1>
+    <p class="offers__sub">
+      Scegli la prevendita singola o il pacchetto tavolo per il tuo gruppo e invia la richiesta con personalizzazione bottiglie.
     </p>
   </div>
 
@@ -20,7 +20,7 @@ const formMode = formEndpoint ? 'form-formspree' : 'whatsapp-and-phone';
       {
         offers.map((offer, idx) => (
           <article class="offer-row" data-reveal style={`--i: ${idx + 1}`}>
-            <h3 class="offer-row__title">{offer.title}</h3>
+            <h2 class="offer-row__title">{offer.title}</h2>
             <span
               class:list={[
                 'offer-row__price nums',
@@ -40,18 +40,18 @@ const formMode = formEndpoint ? 'form-formspree' : 'whatsapp-and-phone';
       }
 
       <article class="offer-row offer-row--custom" data-reveal style="--i: 4">
-        <h3 class="offer-row__title">Bottiglie extra</h3>
-        <span class="offer-row__price offer-row__price--neutral">Su misura</span>
+        <h2 class="offer-row__title">Bottiglie extra su misura</h2>
+        <span class="offer-row__price offer-row__price--neutral">Su richiesta</span>
         <p class="offer-row__desc">
-          Personalizza la tua esperienza: vuoi aggiungere altre bottiglie al tuo pacchetto? Indica le tue preferenze durante la prenotazione per verificarne la disponibilità su WhatsApp.
+          Vuoi aggiungere etichette specifiche o ulteriori bottiglie al tavolo? Inseriscile nel configuratore accanto per verificare la disponibilità.
         </p>
       </article>
     </div>
 
     <aside class="booking-panel" aria-label="Configuratore prevendita e prenotazione tavolo" data-reveal style="--i: 2">
-      <h3 class="booking-panel__title">Invia la tua richiesta</h3>
+      <h2 class="booking-panel__title">Invia la tua richiesta</h2>
       <p class="booking-panel__hint">
-        Seleziona prevendita o pacchetto tavolo, indica il numero di persone e invia subito su WhatsApp ({phoneDisplay}).
+        Seleziona la formula e compila i campi: invierai tutto su WhatsApp ({phoneDisplay}) in un click.
       </p>
 
       <form
@@ -123,6 +123,7 @@ const formMode = formEndpoint ? 'form-formspree' : 'whatsapp-and-phone';
             class="booking-input"
             placeholder="Es. Marco Rossi"
             autocomplete="name"
+            enterkeyhint="next"
             required
           />
         </div>
@@ -133,9 +134,11 @@ const formMode = formEndpoint ? 'form-formspree' : 'whatsapp-and-phone';
             id="booking-phone"
             name="recapito"
             type="tel"
+            inputmode="tel"
             class="booking-input"
             placeholder="Es. 333 123 4567"
             autocomplete="tel"
+            enterkeyhint="send"
             required
           />
         </div>
@@ -162,7 +165,7 @@ const formMode = formEndpoint ? 'form-formspree' : 'whatsapp-and-phone';
         </button>
 
         <p class="booking-status" data-booking-status aria-live="polite">
-          Dopo la richiesta concorderemo su WhatsApp luogo e orario di consegna delle prevendite.
+          Dopo l’invio concorderemo su WhatsApp luogo e orario di consegna.
         </p>
       </form>
     </aside>

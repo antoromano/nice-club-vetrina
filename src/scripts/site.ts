@@ -1,6 +1,13 @@
-(() => {
-  // Reveal observer (visible fallback if IO unavailable or slow)
-  const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+function syncConsoleViewportLock() {
+  const isLocked = !!document.querySelector('.console-hero-lock');
+  document.documentElement.classList.toggle('is-console-locked', isLocked);
+}
+
+function initSite() {
+  syncConsoleViewportLock();
+
+  // 1. Reveal observer (visible fallback if IO unavailable or slow)
+  const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');
   if (reveals.length) {
     if (!('IntersectionObserver' in window)) {
       reveals.forEach((el) => el.classList.add('is-in'));
@@ -13,23 +20,21 @@
             io.unobserve(entry.target);
           }
         },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
       );
       reveals.forEach((el) => io.observe(el));
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          reveals.forEach((el) => {
-            const r = el.getBoundingClientRect();
-            if (r.top < window.innerHeight && r.bottom > 0) {
-              el.classList.add('is-in');
-            }
-          });
-        }, 1200);
-      });
+      setTimeout(() => {
+        reveals.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            el.classList.add('is-in');
+          }
+        });
+      }, 650);
     }
   }
 
-  // Mobile drawer
+  // 2. Mobile drawer (re-bound cleanly after ViewTransitions swap)
   const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
   const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
   const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
@@ -47,18 +52,24 @@
     }
   };
 
-  openBtn?.addEventListener('click', () => setDrawer(true));
-  closeBtn?.addEventListener('click', () => setDrawer(false));
-  drawerLinks.forEach((link) => link.addEventListener('click', () => setDrawer(false)));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer?.getAttribute('data-open') === 'true') {
-      setDrawer(false);
-    }
+  if (openBtn && openBtn.dataset.bound !== '1') {
+    openBtn.dataset.bound = '1';
+    openBtn.addEventListener('click', () => setDrawer(true));
+  }
+  if (closeBtn && closeBtn.dataset.bound !== '1') {
+    closeBtn.dataset.bound = '1';
+    closeBtn.addEventListener('click', () => setDrawer(false));
+  }
+  drawerLinks.forEach((link) => {
+    if (link.dataset.bound === '1') return;
+    link.dataset.bound = '1';
+    link.addEventListener('click', () => setDrawer(false));
   });
 
-  // Live Booking Configurator (Prevendita €30 vs Champagne/Prosecco Table)
+  // 3. Live Booking Configurator (/prevendite page)
   const form = document.querySelector<HTMLFormElement>('[data-booking-form]');
-  if (form) {
+  if (form && form.dataset.bound !== '1') {
+    form.dataset.bound = '1';
     type FormulaId = 'prevendita' | 'champagne' | 'prosecco';
     const pkgButtons = form.querySelectorAll<HTMLButtonElement>('[data-package-btn]');
     const formulaInput = form.querySelector<HTMLInputElement>('[data-formula-input]');
@@ -103,7 +114,7 @@
         if (summaryTotal) summaryTotal.textContent = formatEuro(count * 30);
         if (statusEl) {
           statusEl.textContent =
-            'Dopo la richiesta concorderemo su WhatsApp luogo e orario di consegna delle prevendite.';
+            'Dopo la richiesta concorderemo su WhatsApp luogo e orario di consegna.';
         }
         if (submitBtn) {
           submitBtn.textContent =
@@ -122,7 +133,7 @@
         if (summaryTotal) summaryTotal.textContent = 'Conferma staff';
         if (statusEl) {
           statusEl.textContent =
-            'Il nostro staff ti contatterà per verificare la disponibilità e confermare la prenotazione.';
+            'Il nostro staff ti contatterà su WhatsApp per verificare la disponibilità.';
         }
         if (submitBtn) {
           submitBtn.textContent =
@@ -212,7 +223,7 @@
         activeFormula === 'prevendita'
           ? [
               'Ciao NICE | Unusual Club! Vorrei richiedere prevendite per Capodanno 2027 (31 Dicembre 2026):',
-              `• Formula: Prevendita (€ 30,00 cad. con 1 cocktail Premium)`,
+              '• Formula: Prevendita (€ 30,00 cad. con 1 cocktail Premium)',
               `• Quantità: ${count} (${formatEuro(count * 30)})`,
               `• Nome: ${nome}`,
               `• Telefono: ${recapito}`,
@@ -242,13 +253,15 @@
     syncUI();
   }
 
-  // Legal modal (Privacy / Cookie Policy)
+  // 4. Legal modal (Privacy / Cookie Policy)
   const dialog = document.querySelector<HTMLDialogElement>('#legal-dialog');
   const dialogTitle = dialog?.querySelector<HTMLElement>('[data-legal-title]');
   const dialogBody = dialog?.querySelector<HTMLElement>('[data-legal-body]');
   const legalClose = dialog?.querySelector<HTMLButtonElement>('[data-legal-close]');
 
   document.querySelectorAll<HTMLAnchorElement>('[data-legal-open]').forEach((trigger) => {
+    if (trigger.dataset.bound === '1') return;
+    trigger.dataset.bound = '1';
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
       if (!dialog || !dialogTitle || !dialogBody) return;
@@ -266,8 +279,34 @@
     });
   });
 
-  legalClose?.addEventListener('click', () => dialog?.close());
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-  });
-})();
+  if (legalClose && legalClose.dataset.bound !== '1') {
+    legalClose.dataset.bound = '1';
+    legalClose.addEventListener('click', () => dialog?.close());
+  }
+  if (dialog && dialog.dataset.bound !== '1') {
+    dialog.dataset.bound = '1';
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (drawer?.getAttribute('data-open') === 'true') {
+    drawer.setAttribute('data-open', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+    openBtn?.setAttribute('aria-expanded', 'false');
+    openBtn?.focus();
+  }
+});
+
+document.addEventListener('astro:after-swap', syncConsoleViewportLock);
+document.addEventListener('astro:page-load', initSite);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSite, { once: true });
+} else {
+  initSite();
+}

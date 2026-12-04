@@ -9,27 +9,30 @@
   --field-light-ink: #09090b;
   --field-light-muted: #4b4b53;
   --accent: #d91928;
+  --accent-b: #fbbf24;
   --accent-ink: #ffffff;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-light: rgba(9, 9, 11, 0.1);
 
   --font-display: 'Libre Franklin', system-ui, -apple-system, sans-serif;
   --font-text: 'Libre Franklin', system-ui, -apple-system, sans-serif;
 
   --step-small: 0.875rem;
-  --step-body: 1.125rem;
+  --step-body: 1.0625rem;
   --step-lead: 1.375rem;
   --step-head: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
   --step-display: clamp(4.25rem, 13.5vw, 12rem);
 
-  --margin: clamp(1.25rem, 2.2vw, 2rem);
+  --margin: clamp(1rem, 2.2vw, 2rem);
   --gutter: clamp(1rem, 2vw, 2rem);
-  --section: clamp(4.5rem, 10vw, 9.5rem);
+  --section: clamp(3.5rem, 8vw, 7.5rem);
   --radius: 0px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
-  --t-press: 140ms;
+  --t-press: 120ms;
   --t-hover: 180ms;
   --t-ui: 240ms;
   --t-reveal: 800ms;
@@ -42,9 +45,11 @@
 }
 
 html {
+  -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: auto;
+  overscroll-behavior-x: none;
   overflow-x: clip;
 }
 
@@ -103,11 +108,31 @@ textarea {
   color: inherit;
 }
 
+input,
+textarea,
+select {
+  font-size: max(16px, 1rem);
+}
+
 button {
   background: none;
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+button,
+a,
+[role='button'],
+.tappable {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 a {
@@ -168,6 +193,8 @@ p + p {
 }
 
 .wrap {
+  width: min(1240px, 100%);
+  margin-inline: auto;
   padding-inline: var(--margin);
 }
 
@@ -256,7 +283,7 @@ p + p {
 .link {
   text-decoration: underline;
   text-decoration-color: transparent;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.25em;
   text-decoration-thickness: 0.08em;
   transition:
     text-decoration-color var(--t-hover) ease,
@@ -269,22 +296,28 @@ p + p {
   }
 }
 
-/* Motion helpers — visible when JS disabled or reduced-motion preferred */
+/* Native app feel transitions */
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: var(--ease-out);
+  }
+
   .js [data-rise] {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
     animation: nice-rise var(--t-reveal) var(--ease-expo) forwards;
-    animation-delay: calc(var(--i, 0) * 85ms + 80ms);
+    animation-delay: calc(var(--i, 0) * 80ms + 60ms);
   }
 
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(20px);
     transition:
-      opacity 650ms var(--ease-expo),
-      transform 850ms var(--ease-expo);
-    transition-delay: calc(var(--i, 0) * 65ms);
+      opacity 600ms var(--ease-expo),
+      transform 780ms var(--ease-expo);
+    transition-delay: calc(var(--i, 0) * 60ms);
   }
 
   .js [data-reveal].is-in {
@@ -296,12 +329,12 @@ p + p {
     opacity: 1;
     transform: none;
     clip-path: inset(0 0 100% 0);
-    transition: clip-path 1050ms var(--ease-in-out);
+    transition: clip-path 950ms var(--ease-in-out);
   }
 
   .js .shutter[data-reveal] img {
-    transform: scale(1.1);
-    transition: transform 1400ms var(--ease-soft);
+    transform: scale(1.08);
+    transition: transform 1300ms var(--ease-soft);
   }
 
   .js .shutter[data-reveal].is-in {
