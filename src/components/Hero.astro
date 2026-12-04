@@ -1,8 +1,6 @@
 ---
-import { phoneDisplay, whatsappDefaultUrl } from '../data/site';
-
-const movingPhrase = 'CAPODANNO 2027 · NICE';
-const copies = Array.from({ length: 2 });
+import { consoleQuickCuts, phoneDisplay, serateTracks, whatsappDefaultUrl } from '../data/site';
+import DjConsoleHero from './DjConsoleHero';
 ---
 
 <header id="top" class="hero">
@@ -83,56 +81,28 @@ const copies = Array.from({ length: 2 });
     </a>
   </div>
 
-  <div class="hero__center">
-    <div class="hero__stage" aria-hidden="true">
-      <div class="hero__photo-box">
-        <img
-          class="hero__photo"
-          src="/images/nice-club-dancefloor.jpg"
-          width="576"
-          height="1024"
-          alt="Atmosfera serale al NICE Unusual Club con luci rosse e pubblico in pista"
-          decoding="async"
-        />
-        <div class="hero__photo-scrim"></div>
-      </div>
-
-      <div class="hero__track-layer hero__track-layer--stage">
-        <div class="hero__marquee-track">
-          {
-            copies.map(() => (
-              <span class="hero__marquee-item">
-                <span>{movingPhrase}</span>
-                <span class="hero__marquee-dot" />
-              </span>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-
-    <div class="hero__copy">
-      <h1 class="hero__title" data-rise style="--i: 0">
+  <div class="wrap hero__intro-row">
+    <div class="hero__headline-group">
+      <h1 class="hero__title">
         Capodanno 2027 al NICE
       </h1>
-      <p class="hero__lead" data-rise style="--i: 1">
-        Festeggia l’arrivo del 2027 al NICE | Unusual Club: prevendite da € 30,00 con cocktail Premium e tavoli riservati.
-      </p>
-      <p class="hero__fact nums" data-rise style="--i: 2">
-        31 Dicembre 2026 · Info e tavoli su WhatsApp {phoneDisplay}
+      <p class="hero__lead">
+        Via Aldo Moro 171, Acri (CS) · Prevendite € 30,00 con cocktail e tavoli esclusivi. Gioca con la console e scegli la tua serata.
       </p>
     </div>
-  </div>
-
-  <div class="wrap hero__bottom">
-    <p class="hero__location">
-      Via Aldo Moro 171, 87041 Acri (CS) · Apertura veglione ore 01:00
-    </p>
-    <div class="hero__actions">
-      <a class="hero__secondary-link link" href="#offerte">Scegli prevendita o tavolo</a>
+    <div class="hero__cta-group">
       <a class="button" href={whatsappDefaultUrl} target="_blank" rel="noopener">
         Prenota su WhatsApp
       </a>
     </div>
+  </div>
+
+  <div class="hero__console-wrap">
+    <DjConsoleHero
+      client:load
+      tracks={serateTracks}
+      quickCuts={consoleQuickCuts}
+      size={780}
+    />
   </div>
 </header>

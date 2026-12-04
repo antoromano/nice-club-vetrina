@@ -13,6 +13,139 @@ export const mapsUrl = 'https://maps.app.goo.gl/rm5xjPbCA1ny1ETV8';
 export const instagramUrl = 'https://www.instagram.com/nice87041/';
 export const instagramHandle = '@nice87041';
 
+export interface SerataTrack {
+  id: string;
+  dateShort: string;
+  dayName: string;
+  title: string;
+  subtitle: string;
+  bpm: number;
+  style: 0 | 1 | 2 | 3 | 4;
+  tr: number;
+  key: string;
+  genre: string;
+  featured?: boolean;
+}
+
+export const serateTracks: SerataTrack[] = [
+  {
+    id: '2026-12-04',
+    dateShort: '04 DIC',
+    dayName: 'Ven',
+    title: 'Opening Friday',
+    subtitle: 'Disco & Bar · 22:00–03:00',
+    bpm: 122,
+    style: 0,
+    tr: 1,
+    key: 'Am',
+    genre: 'Deep House',
+  },
+  {
+    id: '2026-12-05',
+    dateShort: '05 DIC',
+    dayName: 'Sab',
+    title: 'Sabato Different',
+    subtitle: 'Live & DJ Set · 22:00–03:00',
+    bpm: 126,
+    style: 1,
+    tr: 1.05946,
+    key: 'Bbm',
+    genre: 'Club Groove',
+  },
+  {
+    id: '2026-12-11',
+    dateShort: '11 DIC',
+    dayName: 'Ven',
+    title: 'Unusual Pulse',
+    subtitle: 'Disco & Bar · 22:00–03:00',
+    bpm: 124,
+    style: 2,
+    tr: 0.8909,
+    key: 'Gm',
+    genre: 'Melodic Tech',
+  },
+  {
+    id: '2026-12-12',
+    dateShort: '12 DIC',
+    dayName: 'Sab',
+    title: 'Midnight Session',
+    subtitle: 'Saturday Night · 22:00–03:00',
+    bpm: 129,
+    style: 3,
+    tr: 1.12246,
+    key: 'Bm',
+    genre: 'Driving Techno',
+  },
+  {
+    id: '2026-12-18',
+    dateShort: '18 DIC',
+    dayName: 'Ven',
+    title: 'Velvet Bass',
+    subtitle: 'Disco & Bar · 22:00–03:00',
+    bpm: 120,
+    style: 4,
+    tr: 0.94387,
+    key: 'G#m',
+    genre: 'Afro House',
+  },
+  {
+    id: '2026-12-19',
+    dateShort: '19 DIC',
+    dayName: 'Sab',
+    title: 'Red Room',
+    subtitle: 'Club Anthem · 22:00–03:00',
+    bpm: 128,
+    style: 1,
+    tr: 1.18921,
+    key: 'Cm',
+    genre: 'Peak Time',
+  },
+  {
+    id: '2026-12-25',
+    dateShort: '25 DIC',
+    dayName: 'Ven',
+    title: 'Christmas Night',
+    subtitle: 'Natale al NICE · 22:00–03:00',
+    bpm: 123,
+    style: 2,
+    tr: 1.25992,
+    key: 'C#m',
+    genre: 'Soulful Groove',
+  },
+  {
+    id: '2026-12-26',
+    dateShort: '26 DIC',
+    dayName: 'Sab',
+    title: 'Boxing Club',
+    subtitle: 'Santo Stefano · 22:00–03:00',
+    bpm: 130,
+    style: 3,
+    tr: 0.8409,
+    key: 'F#m',
+    genre: 'Acid Techno',
+  },
+  {
+    id: '2026-12-31',
+    dateShort: '31 DIC',
+    dayName: 'Gio',
+    title: 'Capodanno 2027',
+    subtitle: 'Veglione · Apertura 01:00',
+    bpm: 132,
+    style: 4,
+    tr: 1.33484,
+    key: 'Dm',
+    genre: 'NYE Finale',
+    featured: true,
+  },
+];
+
+export const consoleQuickCuts = [
+  { href: '#chi-siamo', label: 'Il Club' },
+  { href: '#offerte', label: 'Prevendite € 30' },
+  { href: '#galleria', label: 'Galleria' },
+  { href: '#contatti', label: 'Dove siamo' },
+];
+
 export interface OfferItem {
   id: 'prevendita' | 'champagne' | 'prosecco';
   title: string;
