@@ -1,0 +1,72 @@
+---
+import {
+  instagramHandle,
+  instagramUrl,
+  mapsUrl,
+  phoneDisplay,
+  siteConfig,
+  telHref,
+  whatsappDefaultUrl,
+} from '../data/site';
+---
+
+<section id="contatti" class="contact-display">
+  <div class="wrap">
+    <h2 class="contact-display__heading" data-reveal style="--i: 0">
+      Come raggiungerci e contatti
+    </h2>
+  </div>
+
+  <div class="contact-rows">
+    <div class="contact-row" data-reveal style="--i: 0">
+      <span class="contact-row__text">NICE | UNUSUAL CLUB</span>
+      <span class="contact-row__label">Acri (CS)</span>
+    </div>
+
+    <a
+      class="contact-row"
+      href={mapsUrl}
+      target="_blank"
+      rel="noopener"
+      data-reveal
+      style="--i: 1"
+    >
+      <span class="contact-row__text">{siteConfig.legalItaly.indirizzo}</span>
+      <span class="contact-row__label">Apri su Maps ↗</span>
+    </a>
+
+    <div class="contact-row" data-reveal style="--i: 2">
+      <span class="contact-row__text">Capodanno ore 01:00 · Ven–Sab 22:00–03:00</span>
+      <span class="contact-row__label">Orari</span>
+    </div>
+
+    <a class="contact-row" href={telHref} data-reveal style="--i: 3">
+      <span class="contact-row__text nums">+39 {phoneDisplay}</span>
+      <span class="contact-row__label">Chiama ora</span>
+    </a>
+
+    <a
+      class="contact-row"
+      href={instagramUrl}
+      target="_blank"
+      rel="noopener"
+      data-reveal
+      style="--i: 4"
+    >
+      <span class="contact-row__text">{instagramHandle}</span>
+      <span class="contact-row__label">Instagram ↗</span>
+    </a>
+
+    <a
+      class="contact-row contact-row--cta"
+      href={whatsappDefaultUrl}
+      target="_blank"
+      rel="noopener"
+      data-reveal
+      style="--i: 5"
+    >
+      <span class="contact-row__text">Scrivici su WhatsApp</span>
+      <span class="contact-row__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

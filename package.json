@@ -1,0 +1,14 @@
+{
+  "name": "nice-club-vetrina",
+  "version": "1.0.0",
+  "description": "Sito vetrina Astro per NICE | AN UNUSUAL CLUB — Capodanno 2027 (31 Dicembre 2026).",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^6.1.3"
+  }
+}

@@ -1,0 +1,170 @@
+---
+import { offers, phoneDisplay, siteConfig, whatsappDigits } from '../data/site';
+
+const formEndpoint = (siteConfig.contact.formEndpointOrKey || '').trim();
+const formMode = formEndpoint ? 'form-formspree' : 'whatsapp-and-phone';
+---
+
+<section id="offerte" class="offers">
+  <div class="wrap grid offers__intro">
+    <h2 class="offers__heading" data-reveal style="--i: 0">
+      Prevendite e tavoli
+    </h2>
+    <p class="offers__sub" data-reveal style="--i: 1">
+      Acquista la tua prevendita da € 30,00 o scegli un pacchetto tavolo riservato. Personalizza la richiesta con bottiglie aggiuntive.
+    </p>
+  </div>
+
+  <div class="wrap grid offers__split">
+    <div class="offers__list-col">
+      {
+        offers.map((offer, idx) => (
+          <article class="offer-row" data-reveal style={`--i: ${idx + 1}`}>
+            <h3 class="offer-row__title">{offer.title}</h3>
+            <span
+              class:list={[
+                'offer-row__price nums',
+                { 'offer-row__price--neutral': offer.priceValue === null },
+              ]}
+            >
+              {offer.priceLabel}
+            </span>
+            <p class="offer-row__desc">{offer.summary}</p>
+            <ul class="offer-row__bullets">
+              {offer.details.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+
+      <article class="offer-row offer-row--custom" data-reveal style="--i: 4">
+        <h3 class="offer-row__title">Bottiglie extra</h3>
+        <span class="offer-row__price offer-row__price--neutral">Su misura</span>
+        <p class="offer-row__desc">
+          Personalizza la tua esperienza: vuoi aggiungere altre bottiglie al tuo pacchetto? Indica le tue preferenze durante la prenotazione per verificarne la disponibilità su WhatsApp.
+        </p>
+      </article>
+    </div>
+
+    <aside class="booking-panel" aria-label="Configuratore prevendita e prenotazione tavolo" data-reveal style="--i: 2">
+      <h3 class="booking-panel__title">Invia la tua richiesta</h3>
+      <p class="booking-panel__hint">
+        Seleziona prevendita o pacchetto tavolo, indica il numero di persone e invia subito su WhatsApp ({phoneDisplay}).
+      </p>
+
+      <form
+        class="booking-form"
+        data-booking-form
+        data-whatsapp={whatsappDigits}
+        data-mode={formMode}
+        data-endpoint={formEndpoint}
+      >
+        <div class="booking-tabs" role="group" aria-label="Scegli formula">
+          <button
+            type="button"
+            class="booking-tab"
+            data-package-btn="prevendita"
+            aria-pressed="true"
+          >
+            Prevendita · € 30
+          </button>
+          <button
+            type="button"
+            class="booking-tab"
+            data-package-btn="champagne"
+            aria-pressed="false"
+          >
+            Champagne Table
+          </button>
+          <button
+            type="button"
+            class="booking-tab"
+            data-package-btn="prosecco"
+            aria-pressed="false"
+          >
+            Prosecco Table
+          </button>
+        </div>
+
+        <input type="hidden" name="formula" value="prevendita" data-formula-input />
+
+        <div class="booking-field">
+          <label for="booking-count" data-count-label>Numero di prevendite</label>
+          <div class="booking-stepper">
+            <button
+              type="button"
+              class="booking-stepper__btn"
+              data-step-minus
+              aria-label="Riduci quantità"
+            >
+              −
+            </button>
+            <span class="booking-stepper__val nums" data-count-display>2</span>
+            <button
+              type="button"
+              class="booking-stepper__btn"
+              data-step-plus
+              aria-label="Aumenta quantità"
+            >
+              +
+            </button>
+          </div>
+          <input id="booking-count" type="hidden" name="quantita" value="2" data-count-input />
+        </div>
+
+        <div class="booking-field">
+          <label for="booking-name">Nome e cognome</label>
+          <input
+            id="booking-name"
+            name="nome"
+            type="text"
+            class="booking-input"
+            placeholder="Es. Marco Rossi"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="booking-field">
+          <label for="booking-phone">Telefono / WhatsApp per contatto</label>
+          <input
+            id="booking-phone"
+            name="recapito"
+            type="tel"
+            class="booking-input"
+            placeholder="Es. 333 123 4567"
+            autocomplete="tel"
+            required
+          />
+        </div>
+
+        <div class="booking-field" data-extra-wrap hidden>
+          <label for="booking-extra">Bottiglie aggiuntive o preferenze (opzionale)</label>
+          <textarea
+            id="booking-extra"
+            name="extra"
+            class="booking-textarea"
+            placeholder="Es. 1 bottiglia aggiuntiva di vodka o preferenza zona tavolo"
+          ></textarea>
+        </div>
+
+        <div class="booking-summary">
+          <span class="booking-summary__label" data-summary-label>
+            2 prevendite · 2 cocktail Premium inclusi
+          </span>
+          <strong class="booking-summary__total nums" data-summary-total>€ 60,00</strong>
+        </div>
+
+        <button type="submit" class="button booking-submit" data-submit-btn>
+          Invia richiesta su WhatsApp
+        </button>
+
+        <p class="booking-status" data-booking-status aria-live="polite">
+          Dopo la richiesta concorderemo su WhatsApp luogo e orario di consegna delle prevendite.
+        </p>
+      </form>
+    </aside>
+  </div>
+</section>

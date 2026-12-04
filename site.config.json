@@ -1,17 +1,17 @@
 {
   "$schema": "./site.config.schema.json",
   "project": {
-    "name": "Nome Attività",
-    "slug": "nome-attivita",
+    "name": "NICE | AN UNUSUAL CLUB",
+    "slug": "nice-unusual-club",
     "language": "it",
     "businessKind": "place",
-    "sector": "Ristorazione / Artigianato / Studio / Negozio",
-    "town": "Paese (Provincia)"
+    "sector": "Club & Nightlife — Evento Capodanno 2027",
+    "town": "Acri (CS)"
   },
   "technical": {
-    "stack": "static",
+    "stack": "astro",
     "stackOptions": ["static", "vite-react", "astro", "tailwind-static"],
-    "hosting": "vercel",
+    "hosting": "cloudflare-pages",
     "hostingOptions": ["vercel", "netlify", "cloudflare-pages", "ftp-shared", "github-pages"],
     "hasDatabase": false,
     "isEcommerce": false
@@ -26,22 +26,22 @@
       "form-netlify",
       "mailto"
     ],
-    "whatsappNumber": "+390000000000",
-    "whatsappDefaultMessage": "Ciao, vorrei avere informazioni da...",
-    "phone": "+390000000000",
-    "email": "info@esempio.it",
+    "whatsappNumber": "+393891444555",
+    "whatsappDefaultMessage": "Ciao! Vorrei avere informazioni per Capodanno 2027 al NICE | Unusual Club.",
+    "phone": "+393891444555",
+    "email": "[DA COMPLETARE: info@niceclub.it]",
     "formEndpointOrKey": ""
   },
   "brand": {
-    "primaryColor": "#1F2937",
-    "accentColor": "#B45309",
-    "backgroundColor": "#FAF7F2",
-    "surfaceColor": "#FFFFFF",
-    "textColor": "#18181B",
-    "headingFont": "Fraunces",
-    "bodyFont": "Inter",
-    "radius": "soft",
-    "tone": "caldo, diretto, locale"
+    "primaryColor": "#09090B",
+    "accentColor": "#D91928",
+    "backgroundColor": "#F7F6F3",
+    "surfaceColor": "#141418",
+    "textColor": "#F7F6F3",
+    "headingFont": "Libre Franklin",
+    "bodyFont": "Libre Franklin",
+    "radius": "square",
+    "tone": "moderno ed essenziale"
   },
   "sections": {
     "hero": true,
@@ -54,9 +54,9 @@
     "contact": true
   },
   "legalItaly": {
-    "ragioneSociale": "[DA COMPLETARE: Ragione Sociale]",
-    "partitaIva": "[DA COMPLETARE: P.IVA]",
-    "indirizzo": "[DA COMPLETARE: Via/Piazza, CAP, Comune (PR)]",
+    "ragioneSociale": "Associazione NICE Club",
+    "partitaIva": "",
+    "indirizzo": "Via Aldo Moro 171, 87041 Acri (CS)",
     "pec": "",
     "privacyUrl": "#privacy",
     "cookieUrl": "#cookie"

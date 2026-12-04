@@ -1,0 +1,31 @@
+---
+import { galleryImages } from '../data/site';
+---
+
+<section id="galleria" class="gallery">
+  <div class="wrap gallery__head-wrap">
+    <h2 class="gallery__heading" data-reveal style="--i: 0">
+      Atmosfera di notte
+    </h2>
+    <span class="gallery__count nums" data-reveal style="--i: 1">
+      06 scatti
+    </span>
+  </div>
+
+  <div class="gallery__strip" role="region" aria-label="Galleria fotografica del club e dell'atmosfera di Capodanno">
+    {
+      galleryImages.map((img, idx) => (
+        <figure class="gallery__frame" data-reveal style={`--i: ${idx % 3}`}>
+          <img
+            src={img.src}
+            width={img.width}
+            height={img.height}
+            alt={img.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))
+    }
+  </div>
+</section>

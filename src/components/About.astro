@@ -1,0 +1,69 @@
+---
+import { phoneDisplay } from '../data/site';
+---
+
+<section id="chi-siamo" class="about">
+  <div class="wrap grid about__header">
+    <h2 class="about__heading" data-reveal style="--i: 0">
+      New Year. New Memories.
+    </h2>
+    <p class="about__lead" data-reveal style="--i: 1">
+      La notte più attesa dell’anno merita qualcosa di speciale. Festeggia l’arrivo del 2027 al NICE | Unusual Club tra musica, drink curati e spazi riservati per il tuo gruppo.
+    </p>
+  </div>
+
+  <div class="wrap grid about__mosaic">
+    <div class="about__photo-col">
+      <div class="about__photo-frame shutter" data-reveal style="--i: 1">
+        <img
+          class="cover"
+          src="/images/watergate-nightclub-berlin-led-lights.jpg"
+          width="1600"
+          height="1064"
+          alt="Atmosfera di club notturno con soffitto illuminato e pubblico sotto le luci"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <p class="about__inset-note" data-reveal style="--i: 2">
+        Scegli la tua prevendita con consegna concordata su WhatsApp oppure prenota un tavolo riservato per vivere la notte di San Silvestro insieme ai tuoi amici.
+      </p>
+    </div>
+
+    <div class="about__side-col">
+      <div class="about__accent-tile" data-reveal style="--i: 2">
+        <svg
+          class="about__tile-mark"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="252.88 218.06 394.23 463.88"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M 565.871094 340.136719 C 577.875 328.125 597.085938 314.917969 612.699219 314.917969 C 627.109375 314.917969 643.917969 329.328125 643.917969 350.941406 C 643.917969 373.753906 631.914062 384.558594 594.6875 397.769531 L 485.421875 437.390625 C 487.828125 444.597656 489.027344 453 485.421875 460.207031 L 588.6875 497.425781 C 606.691406 503.433594 645.117188 517.839844 645.117188 547.855469 C 645.117188 559.867188 633.113281 583.878906 611.5 583.878906 C 592.289062 583.878906 573.078125 568.269531 553.867188 549.054688 L 479.417969 474.617188 C 472.210938 481.816406 468.613281 484.21875 459.007812 485.421875 L 479.417969 594.6875 C 481.820312 609.09375 484.222656 633.109375 484.222656 643.914062 C 484.222656 658.324219 474.617188 679.9375 450.601562 679.9375 C 421.785156 679.9375 414.578125 658.324219 414.578125 642.714844 C 414.578125 630.707031 416.984375 623.503906 422.984375 592.285156 L 443.394531 485.421875 C 431.390625 483.019531 428.992188 480.617188 424.183594 474.617188 L 343.738281 549.054688 C 318.523438 571.871094 302.914062 582.675781 288.503906 582.675781 C 263.289062 582.675781 254.882812 558.664062 254.882812 545.457031 C 254.882812 527.449219 263.289062 516.636719 316.121094 497.425781 L 416.984375 460.207031 C 415.785156 457.800781 414.578125 454.203125 414.578125 449.398438 C 414.578125 444.597656 415.785156 440.996094 416.984375 437.390625 L 301.714844 394.167969 C 272.894531 383.359375 257.289062 370.152344 257.289062 350.941406 C 257.289062 330.53125 272.894531 313.714844 290.910156 313.714844 C 307.714844 313.714844 332.933594 336.53125 336.53125 340.136719 L 424.183594 421.785156 C 427.789062 416.980469 436.195312 412.179688 443.394531 412.179688 L 424.183594 308.914062 C 419.386719 286.101562 416.984375 272.894531 416.984375 263.289062 C 416.984375 239.273438 427.789062 220.0625 451.800781 220.0625 C 481.820312 220.0625 485.421875 244.078125 485.421875 259.683594 C 485.421875 274.09375 483.023438 288.503906 479.417969 308.914062 L 459.007812 412.179688 C 467.414062 410.976562 472.210938 414.578125 479.417969 421.785156 Z"
+          />
+        </svg>
+        <p class="about__tile-caption">Let’s celebrate together</p>
+      </div>
+
+      <dl class="about__facts" data-reveal style="--i: 3">
+        <div>
+          <dt class="about__fact-label">Capodanno 2027</dt>
+          <dd class="about__fact-value">31 Dic · Ore 01:00</dd>
+        </div>
+        <div>
+          <dt class="about__fact-label">Prevendita</dt>
+          <dd class="about__fact-value nums">€ 30,00 con drink</dd>
+        </div>
+        <div>
+          <dt class="about__fact-label">Venerdì e Sabato</dt>
+          <dd class="about__fact-value nums">22:00 – 03:00</dd>
+        </div>
+        <div>
+          <dt class="about__fact-label">WhatsApp diretto</dt>
+          <dd class="about__fact-value nums">{phoneDisplay}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

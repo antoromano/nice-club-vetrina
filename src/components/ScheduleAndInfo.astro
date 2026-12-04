@@ -1,0 +1,24 @@
+---
+import { scheduleRows } from '../data/site';
+---
+
+<section id="orari" class="schedule">
+  <div class="wrap">
+    <h2 class="schedule__heading" data-reveal style="--i: 0">
+      Modalità e orari della serata
+    </h2>
+
+    <div class="schedule__rows">
+      {
+        scheduleRows.map((row, idx) => (
+          <div class="schedule__row" data-reveal style={`--i: ${idx % 4}`}>
+            <strong class="schedule__col-item">{row.item}</strong>
+            <span>{row.format}</span>
+            <span class="nums">{row.access}</span>
+            <span class="schedule__col-note">{row.note}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

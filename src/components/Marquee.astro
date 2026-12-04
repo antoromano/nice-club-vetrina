@@ -1,0 +1,22 @@
+---
+const marqueeItems = Array.from({ length: 4 });
+---
+
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-band__track">
+    {
+      marqueeItems.map(() => (
+        <span class="marquee-band__item">
+          <span>31 DICEMBRE 2026</span>
+          <span>·</span>
+          <span>CAPODANNO 2027</span>
+          <span>·</span>
+          <span>NEW YEAR. NEW MEMORIES.</span>
+          <span>·</span>
+          <span>LET’S CELEBRATE TOGETHER</span>
+          <span>·</span>
+        </span>
+      ))
+    }
+  </div>
+</div>
