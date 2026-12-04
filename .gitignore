@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+out/
+.astro/
+.next/
+.vercel/
+.netlify/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.taste-skill/
+.impeccable/
+shots/
+*.log

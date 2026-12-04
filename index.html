@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Nome Attività] — [Settore] a [Paese]</title>
+  <meta name="description" content="[Descrizione breve attività locale, servizi principali, paese e contatti diretti.]">
+  <meta property="og:title" content="[Nome Attività] — [Settore] a [Paese]">
+  <meta property="og:description" content="[Descrizione breve attività locale.]">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand-mark" href="#top">[Nome Attività]</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="nav-principale"
+        aria-label="Apri menu di navigazione"
+      >
+        Menu
+      </button>
+
+      <nav id="nav-principale" class="site-nav" data-site-nav data-open="false" aria-label="Navigazione principale">
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#offerta">Servizi</a>
+        <a href="#dove-siamo">Orari e dove siamo</a>
+        <a class="btn btn--primary" href="https://wa.me/390000000000" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section id="top" class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="hero__eyebrow">[Paese (PR)] · [Indirizzo breve]</p>
+          <h1>[Cosa fai o vendi], ogni giorno nel cuore di [Paese].</h1>
+          <p class="hero__lead">
+            [Una frase concreta su cosa trova il cliente da voi, punto di forza reale e orari essenziali.]
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://wa.me/390000000000" target="_blank" rel="noopener">
+              Scrivi su WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="tel:+390000000000">
+              Chiama ora
+            </a>
+          </div>
+        </div>
+        <div class="hero__media" data-placeholder="true">
+          <span>[DA COMPLETARE: Foto reale dell'attività, del locale o del prodotto principale]</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="chi-siamo" class="section section--alt">
+      <div class="wrap grid-2">
+        <div>
+          <h2>La nostra storia</h2>
+          <p>
+            [Racconto breve e autentico dell'attività, di chi ci lavora e di come lavorate.]
+          </p>
+        </div>
+        <div class="card">
+          <h3>Perché sceglierci</h3>
+          <p>[Punto di forza concreto 1: esperienza, materie prime, attenzione al cliente.]</p>
+          <p>[Punto di forza concreto 2: comodità, orari, servizio sul territorio.]</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="offerta" class="section">
+      <div class="wrap">
+        <h2>Servizi e proposte principali</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>[Voce / Servizio 1]</h3>
+            <p>[Descrizione breve e chiara per il cliente.]</p>
+            <div class="price-row">
+              <span>[Dettaglio]</span>
+              <strong>[€ --]</strong>
+            </div>
+          </article>
+          <article class="card">
+            <h3>[Voce / Servizio 2]</h3>
+            <p>[Descrizione breve e chiara per il cliente.]</p>
+            <div class="price-row">
+              <span>[Dettaglio]</span>
+              <strong>[€ --]</strong>
+            </div>
+          </article>
+          <article class="card">
+            <h3>[Voce / Servizio 3]</h3>
+            <p>[Descrizione breve e chiara per il cliente.]</p>
+            <div class="price-row">
+              <span>[Dettaglio]</span>
+              <strong>[€ --]</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dove-siamo" class="section section--alt">
+      <div class="wrap grid-2">
+        <div class="card">
+          <h2>Dove siamo e orari</h2>
+          <p><strong>Indirizzo:</strong> [Via/Piazza, CAP Paese (PR)]</p>
+          <p><strong>Orari:</strong> [Mar–Sab 08:30–13:00 / 16:00–19:30]</p>
+          <p><strong>Telefono:</strong> <a href="tel:+390000000000">+39 000 000 0000</a></p>
+          <p>
+            <a class="btn btn--ghost" href="https://maps.google.com" target="_blank" rel="noopener">
+              Apri su Google Maps
+            </a>
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Contattaci</h2>
+          <!-- Sostituire o rimuovere questo form se contact.mode = whatsapp-only -->
+          <form
+            class="contact-form"
+            data-contact-form
+            data-contact-mode="mailto"
+            data-endpoint=""
+            data-mailto="info@esempio.it"
+          >
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="contatto">Telefono o Email</label>
+              <input id="contatto" name="contatto" type="text" required>
+            </div>
+            <div class="field">
+              <label for="messaggio">Messaggio</label>
+              <textarea id="messaggio" name="messaggio" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Invia richiesta</button>
+            <p class="form-status" data-form-status aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <strong>[DA COMPLETARE: Ragione Sociale]</strong> · [Indirizzo completo] · P.IVA [DA COMPLETARE]
+      </div>
+      <div>
+        <a href="#privacy">Privacy Policy</a> · <a href="#cookie">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Azioni rapide mobile">
+    <a class="btn btn--ghost" href="tel:+390000000000">Chiama</a>
+    <a class="btn btn--accent" href="https://wa.me/390000000000" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</body>
+</html>

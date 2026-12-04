@@ -1,0 +1,64 @@
+{
+  "$schema": "./site.config.schema.json",
+  "project": {
+    "name": "Nome Attività",
+    "slug": "nome-attivita",
+    "language": "it",
+    "businessKind": "place",
+    "sector": "Ristorazione / Artigianato / Studio / Negozio",
+    "town": "Paese (Provincia)"
+  },
+  "technical": {
+    "stack": "static",
+    "stackOptions": ["static", "vite-react", "astro", "tailwind-static"],
+    "hosting": "vercel",
+    "hostingOptions": ["vercel", "netlify", "cloudflare-pages", "ftp-shared", "github-pages"],
+    "hasDatabase": false,
+    "isEcommerce": false
+  },
+  "contact": {
+    "mode": "whatsapp-and-phone",
+    "modeOptions": [
+      "whatsapp-only",
+      "whatsapp-and-phone",
+      "form-web3forms",
+      "form-formspree",
+      "form-netlify",
+      "mailto"
+    ],
+    "whatsappNumber": "+390000000000",
+    "whatsappDefaultMessage": "Ciao, vorrei avere informazioni da...",
+    "phone": "+390000000000",
+    "email": "info@esempio.it",
+    "formEndpointOrKey": ""
+  },
+  "brand": {
+    "primaryColor": "#1F2937",
+    "accentColor": "#B45309",
+    "backgroundColor": "#FAF7F2",
+    "surfaceColor": "#FFFFFF",
+    "textColor": "#18181B",
+    "headingFont": "Fraunces",
+    "bodyFont": "Inter",
+    "radius": "soft",
+    "tone": "caldo, diretto, locale"
+  },
+  "sections": {
+    "hero": true,
+    "about": true,
+    "offerOrServices": true,
+    "gallery": true,
+    "hoursAndLocation": true,
+    "testimonials": false,
+    "faq": false,
+    "contact": true
+  },
+  "legalItaly": {
+    "ragioneSociale": "[DA COMPLETARE: Ragione Sociale]",
+    "partitaIva": "[DA COMPLETARE: P.IVA]",
+    "indirizzo": "[DA COMPLETARE: Via/Piazza, CAP, Comune (PR)]",
+    "pec": "",
+    "privacyUrl": "#privacy",
+    "cookieUrl": "#cookie"
+  }
+}
