@@ -1,14 +1,14 @@
 ---
-import { phoneDisplay } from '../data/site';
+import { phoneDisplay, whatsappDefaultUrl } from '../data/site';
 ---
 
 <section id="chi-siamo" class="about">
   <div class="wrap grid about__header">
-    <h2 class="about__heading" data-reveal style="--i: 0">
+    <h1 class="about__heading">
       New Year. New Memories.
-    </h2>
-    <p class="about__lead" data-reveal style="--i: 1">
-      La notte più attesa dell’anno merita qualcosa di speciale. Festeggia l’arrivo del 2027 al NICE | Unusual Club tra musica, drink curati e spazi riservati per il tuo gruppo.
+    </h1>
+    <p class="about__lead">
+      NICE | Unusual Club è il punto d’incontro ad Acri per vivere il venerdì e il sabato notte tra console resident, cocktail bar curato e spazi dedicati ai gruppi fino all’arrivo del 2027.
     </p>
   </div>
 
@@ -26,7 +26,7 @@ import { phoneDisplay } from '../data/site';
         />
       </div>
       <p class="about__inset-note" data-reveal style="--i: 2">
-        Scegli la tua prevendita con consegna concordata su WhatsApp oppure prenota un tavolo riservato per vivere la notte di San Silvestro insieme ai tuoi amici.
+        Due formule chiare per Capodanno: ingresso in prevendita con cocktail incluso oppure tavolo riservato nell’area dedicata al tuo gruppo.
       </p>
     </div>
 
@@ -48,22 +48,29 @@ import { phoneDisplay } from '../data/site';
 
       <dl class="about__facts" data-reveal style="--i: 3">
         <div>
-          <dt class="about__fact-label">Capodanno 2027</dt>
+          <dt class="about__fact-label">Veglione 2027</dt>
           <dd class="about__fact-value">31 Dic · Ore 01:00</dd>
         </div>
         <div>
-          <dt class="about__fact-label">Prevendita</dt>
-          <dd class="about__fact-value nums">€ 30,00 con drink</dd>
+          <dt class="about__fact-label">Programmazione</dt>
+          <dd class="about__fact-value nums">Ven &amp; Sab · 22–03</dd>
         </div>
         <div>
-          <dt class="about__fact-label">Venerdì e Sabato</dt>
-          <dd class="about__fact-value nums">22:00 – 03:00</dd>
+          <dt class="about__fact-label">Posizione</dt>
+          <dd class="about__fact-value">Via Aldo Moro 171, Acri</dd>
         </div>
         <div>
-          <dt class="about__fact-label">WhatsApp diretto</dt>
+          <dt class="about__fact-label">Staff WhatsApp</dt>
           <dd class="about__fact-value nums">{phoneDisplay}</dd>
         </div>
       </dl>
+
+      <div class="about__actions" data-reveal style="--i: 4">
+        <a class="button" href="/prevendite">Scegli prevendita o tavolo</a>
+        <a class="button button--dark" href={whatsappDefaultUrl} target="_blank" rel="noopener">
+          Chiedi allo staff
+        </a>
+      </div>
     </div>
   </div>
 </section>
