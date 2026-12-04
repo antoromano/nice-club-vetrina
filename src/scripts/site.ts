@@ -1,10 +1,53 @@
+import { djEngine, type EngineSnapshot } from './djAudioEngine';
+
 function syncConsoleViewportLock() {
   const isLocked = !!document.querySelector('.console-hero-lock');
   document.documentElement.classList.toggle('is-console-locked', isLocked);
 }
 
+let audioUiBound = false;
+
+function applyAudioSnapshotToDom(snap: EngineSnapshot) {
+  const isPlaying = snap.anyPlaying && !snap.muted;
+  const state = isPlaying ? 'playing' : snap.muted ? 'muted' : 'idle';
+  document.querySelectorAll<HTMLButtonElement>('[data-audio-toggle]').forEach((btn) => {
+    btn.dataset.state = state;
+    btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    btn.setAttribute(
+      'aria-label',
+      isPlaying
+        ? `Metti in silenzio (${snap.activeLabel})`
+        : snap.muted
+          ? `Riprendi musica (${snap.activeLabel})`
+          : 'Attiva la musica della console'
+    );
+    const labelEl = btn.querySelector<HTMLElement>('[data-audio-label]');
+    if (labelEl) labelEl.textContent = isPlaying ? 'Silenzio' : 'Musica';
+    const trackEl = btn.querySelector<HTMLElement>('[data-audio-track]');
+    if (trackEl) trackEl.textContent = isPlaying ? snap.activeLabel : snap.muted ? 'In pausa' : 'Console NICE';
+  });
+}
+
+function bindPersistentAudioUi() {
+  document.querySelectorAll<HTMLButtonElement>('[data-audio-toggle]').forEach((btn) => {
+    if (btn.dataset.audioBound === '1') return;
+    btn.dataset.audioBound = '1';
+    btn.addEventListener('click', () => {
+      djEngine.toggleGlobalAudio();
+    });
+  });
+
+  if (!audioUiBound) {
+    audioUiBound = true;
+    djEngine.subscribe(applyAudioSnapshotToDom);
+  } else {
+    applyAudioSnapshotToDom(djEngine.getSnapshot());
+  }
+}
+
 function initSite() {
   syncConsoleViewportLock();
+  bindPersistentAudioUi();
 
   // 1. Reveal observer (visible fallback if IO unavailable or slow)
   const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');

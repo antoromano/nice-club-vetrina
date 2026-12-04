@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ScheduleAndInfo from '../components/ScheduleAndInfo.astro';
+import ScrollWordReveal from '../components/ScrollWordReveal';
 import ContactDisplay from '../components/ContactDisplay.astro';
 ---
 
@@ -10,6 +11,14 @@ import ContactDisplay from '../components/ContactDisplay.astro';
 >
   <main id="contenuto">
     <ScheduleAndInfo />
+    <ScrollWordReveal
+      client:load
+      compact
+      tone="light"
+      kicker="Orari e Accesso · Scorri"
+      text="Venerdì e sabato dalle 22:00 alle 03:00. Veglione di Capodanno 2027 dalle 01:00: contattaci su WhatsApp al 389 144 4555."
+      headingId="reveal-contatti"
+    />
     <ContactDisplay />
   </main>
 </Layout>

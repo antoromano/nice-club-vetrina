@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import OffersAndBooking from '../components/OffersAndBooking.astro';
+import ScrollWordReveal from '../components/ScrollWordReveal';
 ---
 
 <Layout
@@ -9,5 +10,15 @@ import OffersAndBooking from '../components/OffersAndBooking.astro';
 >
   <main id="contenuto">
     <OffersAndBooking />
+    <ScrollWordReveal
+      client:load
+      compact
+      tone="dark"
+      kicker="Formula 31 Dicembre · Scorri"
+      text="Un ingresso in prevendita a trenta euro con cocktail Premium oppure il tavolo riservato su misura per almeno dieci amici: zero attese, conferma diretta su WhatsApp."
+      ctaLabel="Torna alla console DJ"
+      ctaHref="/"
+      headingId="reveal-prevendite"
+    />
   </main>
 </Layout>

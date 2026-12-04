@@ -82,7 +82,12 @@ const currentPath = Astro.url.pathname;
       </div>
     </dialog>
 
-    <div class="mobile-bar" role="region" aria-label="Azioni rapide mobile">
+    <div
+      class="mobile-bar"
+      role="region"
+      aria-label="Azioni rapide e controllo audio"
+      transition:persist="mobile-action-bar"
+    >
       <a class="button button--dark" href={telHref} aria-label="Chiama +39 389 144 4555">Chiama</a>
       <a
         class="button"
@@ -93,6 +98,45 @@ const currentPath = Astro.url.pathname;
       >
         WhatsApp
       </a>
+      <button
+        type="button"
+        class="button button--audio"
+        data-audio-toggle
+        data-state="idle"
+        aria-pressed="false"
+        aria-label="Attiva o silenzia la musica di sottofondo"
+      >
+        <span class="audio-eq" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span data-audio-label>Musica</span>
+      </button>
+    </div>
+
+    <div
+      class="desktop-audio-dock"
+      role="region"
+      aria-label="Controllo musica di sottofondo"
+      transition:persist="desktop-audio-dock"
+    >
+      <button
+        type="button"
+        class="desktop-audio-btn"
+        data-audio-toggle
+        data-state="idle"
+        aria-pressed="false"
+        aria-label="Attiva o silenzia la musica di sottofondo"
+      >
+        <span class="audio-eq" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="desktop-audio-btn__track" data-audio-track>Console Audio</span>
+        <span class="desktop-audio-btn__state" data-audio-label>Musica</span>
+      </button>
     </div>
 
     <script>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Gallery from '../components/Gallery.astro';
+import ScrollWordReveal from '../components/ScrollWordReveal';
 ---
 
 <Layout
@@ -9,5 +10,15 @@ import Gallery from '../components/Gallery.astro';
 >
   <main id="contenuto">
     <Gallery />
+    <ScrollWordReveal
+      client:load
+      compact
+      tone="dark"
+      kicker="Dentro il Club · Scorri"
+      text="Luce rossa, cassa dritta, sfera a specchi e gente vera sotto i tralicci di Via Aldo Moro 171 ad Acri."
+      ctaLabel="Orari e come arrivare"
+      ctaHref="/contatti"
+      headingId="reveal-galleria"
+    />
   </main>
 </Layout>

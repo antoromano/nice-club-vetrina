@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import About from '../components/About.astro';
+import ScrollWordReveal from '../components/ScrollWordReveal';
 import Marquee from '../components/Marquee.astro';
 ---
 
@@ -10,6 +11,15 @@ import Marquee from '../components/Marquee.astro';
 >
   <main id="contenuto">
     <About />
+    <ScrollWordReveal
+      client:load
+      tone="dark"
+      kicker="Il Manifesto NICE · Scorri per svelare"
+      text="Ogni venerdì e sabato ad Acri la notte cambia ritmo: console accesa fino alle tre, cocktail bar e spazio riservato al tuo gruppo fino al veglione di Capodanno 2027."
+      ctaLabel="Scegli prevendita o tavolo"
+      ctaHref="/prevendite"
+      headingId="reveal-il-club"
+    />
     <Marquee />
   </main>
 </Layout>
