@@ -1,4 +1,11 @@
+function syncConsoleViewportLock() {
+  const isLocked = !!document.querySelector('.console-hero-lock');
+  document.documentElement.classList.toggle('is-console-locked', isLocked);
+}
+
 function initSite() {
+  syncConsoleViewportLock();
+
   // 1. Reveal observer (visible fallback if IO unavailable or slow)
   const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');
   if (reveals.length) {
@@ -296,6 +303,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+document.addEventListener('astro:after-swap', syncConsoleViewportLock);
 document.addEventListener('astro:page-load', initSite);
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initSite, { once: true });

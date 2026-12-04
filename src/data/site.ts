@@ -22,13 +22,6 @@ export const mainNavLinks = [
   { href: '/contatti', label: 'Contatti' },
 ];
 
-export const consoleQuickCuts = [
-  { href: '/il-club', label: 'Il Club', hint: 'Atmosfera & serate' },
-  { href: '/prevendite', label: 'Prevendite € 30', hint: 'Biglietti & tavoli' },
-  { href: '/galleria', label: 'Galleria', hint: 'Scatti del locale' },
-  { href: '/contatti', label: 'Orari & Sede', hint: 'Acri · Maps & WA' },
-];
-
 type WaveformMap = Record<string, { duration: number; peaks: number[] }>;
 const waveforms = waveformsRaw as WaveformMap;
 

@@ -1,31 +1,9 @@
 ---
-import { consoleQuickCuts, serateTracks, whatsappDefaultUrl } from '../data/site';
+import { serateTracks } from '../data/site';
 import DjConsoleHero from './DjConsoleHero';
 ---
 
-<header id="contenuto" class="hero">
-  <div class="wrap hero__intro-row">
-    <div class="hero__headline-group">
-      <h1 class="hero__title">
-        Capodanno 2027 al NICE
-      </h1>
-      <p class="hero__lead">
-        Via Aldo Moro 171, Acri (CS) · Veglione 31 Dic ore 01:00 · Venerdì e Sabato 22:00–03:00.
-      </p>
-    </div>
-    <div class="hero__cta-group">
-      <a class="button" href={whatsappDefaultUrl} target="_blank" rel="noopener">
-        Prenota su WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <div class="hero__console-wrap">
-    <DjConsoleHero
-      client:load
-      tracks={serateTracks}
-      quickCuts={consoleQuickCuts}
-      size={690}
-    />
-  </div>
-</header>
+<main id="contenuto" class="hero hero--console-only">
+  <h1 class="sr-only">NICE | An Unusual Club · Console DJ Interattiva</h1>
+  <DjConsoleHero client:load tracks={serateTracks} size={940} />
+</main>

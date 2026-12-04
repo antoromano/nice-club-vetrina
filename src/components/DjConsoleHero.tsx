@@ -1,15 +1,8 @@
 import * as React from 'react';
 import type { SerataTrack } from '../data/site';
 
-export interface QuickCutLink {
-  href: string;
-  label: string;
-  hint?: string;
-}
-
 export interface DjConsoleHeroProps {
   tracks: SerataTrack[];
-  quickCuts: QuickCutLink[];
   bodyColor?: string;
   panelColor?: string;
   accentColor?: string;
@@ -170,48 +163,6 @@ function overviewPath(tk: SerataTrack, h: number) {
   return d;
 }
 
-const CONTROL_HELP: Record<string, { title: string; desc: string }> = {
-  play0: { title: 'PLAY / PAUSA Deck A', desc: 'Avvia o mette in pausa la traccia caricata sul piatto sinistro (Deck A).' },
-  play1: { title: 'PLAY / PAUSA Deck B', desc: 'Avvia o mette in pausa la traccia caricata sul piatto destro (Deck B).' },
-  cue0: { title: 'CUE Deck A', desc: 'Torna istantaneamente al punto di partenza della traccia su Deck A.' },
-  cue1: { title: 'CUE Deck B', desc: 'Torna istantaneamente al punto di partenza della traccia su Deck B.' },
-  jog0: { title: 'JOG WHEEL Deck A', desc: 'Trascina il disco in tondo per fare scratch o cercare un punto preciso del brano.' },
-  jog1: { title: 'JOG WHEEL Deck B', desc: 'Trascina il disco in tondo per fare scratch o cercare un punto preciso del brano.' },
-  tempo0: { title: 'TEMPO ±8% Deck A', desc: 'Accelera o rallenta la velocità (BPM) del brano sul Deck A.' },
-  tempo1: { title: 'TEMPO ±8% Deck B', desc: 'Accelera o rallenta la velocità (BPM) del brano sul Deck B.' },
-  sync0: { title: 'SYNC BPM Deck A', desc: 'Allinea automaticamente i BPM del Deck A al tempo del Deck B.' },
-  sync1: { title: 'SYNC BPM Deck B', desc: 'Allinea automaticamente i BPM del Deck B al tempo del Deck A.' },
-  loop0: { title: 'LOOP Deck A', desc: 'Ripete a ciclo continuo la battuta corrente; ½× dimezza, 2× raddoppia.' },
-  loop1: { title: 'LOOP Deck B', desc: 'Ripete a ciclo continuo la battuta corrente; ½× dimezza, 2× raddoppia.' },
-  search0: { title: 'SALTO RAPIDO Deck A', desc: 'Sposta velocemente la testina avanti o indietro di 4 battute.' },
-  search1: { title: 'SALTO RAPIDO Deck B', desc: 'Sposta velocemente la testina avanti o indietro di 4 battute.' },
-  pad0: { title: 'PAD SEZIONI Deck A', desc: 'Salta subito a Intro, Groove, Break, Drop o usa Beat Jump per spostarti a tempo.' },
-  pad1: { title: 'PAD SEZIONI Deck B', desc: 'Salta subito a Intro, Groove, Break, Drop o usa Beat Jump per spostarti a tempo.' },
-  gain0: { title: 'TRIM (Guadagno) A', desc: 'Regola il livello d’ingresso del canale A.' },
-  gain1: { title: 'TRIM (Guadagno) B', desc: 'Regola il livello d’ingresso del canale B.' },
-  hi0: { title: 'ALTI (HI EQ) A', desc: 'Aumenta o taglia le frequenze alte (piatti, voci brillanti) su Deck A.' },
-  hi1: { title: 'ALTI (HI EQ) B', desc: 'Aumenta o taglia le frequenze alte (piatti, voci brillanti) su Deck B.' },
-  mid0: { title: 'MEDI (MID EQ) A', desc: 'Controlla voce e synth centrali sul Deck A.' },
-  mid1: { title: 'MEDI (MID EQ) B', desc: 'Controlla voce e synth centrali sul Deck B.' },
-  low0: { title: 'BASSI (LOW EQ) A', desc: 'Taglia o esalta cassa e linea di basso sul Deck A.' },
-  low1: { title: 'BASSI (LOW EQ) B', desc: 'Taglia o esalta cassa e linea di basso sul Deck B.' },
-  color0: { title: 'FILTRO Club A', desc: 'Sinistra: filtro caldo low-pass. Centro: neutro. Destra: filtro aperto high-pass.' },
-  color1: { title: 'FILTRO Club B', desc: 'Sinistra: filtro caldo low-pass. Centro: neutro. Destra: filtro aperto high-pass.' },
-  ch0: { title: 'VOLUME Canale A', desc: 'Alza o abbassa il volume del Deck A prima del crossfader.' },
-  ch1: { title: 'VOLUME Canale B', desc: 'Alza o abbassa il volume del Deck B prima del crossfader.' },
-  master: { title: 'VOLUME MASTER', desc: 'Controlla l’uscita audio generale della console.' },
-  xfade: { title: 'CROSSFADER (A ↔ B)', desc: 'Sinistra suona Deck A, al centro mixa entrambi, destra suona Deck B.' },
-};
-
-const QUICK_LEGEND = [
-  { name: 'Trascina traccia ↓', text: 'Prendi una serata dalla barra sopra e rilasciala su Deck A o Deck B (oppure tocca per caricare).' },
-  { name: 'Play / Cue', text: 'Play avvia o ferma la canzone reale; Cue riporta subito al punto iniziale.' },
-  { name: 'Crossfader (A ↔ B)', text: 'Slitta orizzontale centrale per passare dal Deck A al Deck B durante il mix.' },
-  { name: 'EQ (Hi / Mid / Low)', text: 'Manopole centrali per esaltare o tagliare alti, medi e bassi di ciascun piatto.' },
-  { name: 'Filtro Club', text: 'Le manopole rossa/gialla sfumano la traccia come in console da discoteca.' },
-  { name: 'Pad 1–8 & Jog Wheel', text: 'I pad colorati saltano ai momenti chiave della canzone; i piatti servono per scratchare.' },
-];
-
 type DeckRuntime = {
   playing: boolean;
   holding: boolean;
@@ -322,13 +273,13 @@ function KnobBody({ x, y, r, side, ink, bipolar, ticks = true }: { x: number; y:
 const capStyle = (cap: string): React.CSSProperties => ({
   borderRadius: '50%',
   outline: 'none',
-  touchAction: 'manipulation',
+  touchAction: 'none',
   background: `radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 58%, rgba(255,255,255,.14) 64%, rgba(0,0,0,0) 70%), radial-gradient(circle at 38% 28%, rgba(255,255,255,.26), rgba(255,255,255,0) 50%), repeating-conic-gradient(from 0deg, rgba(0,0,0,.2) 0deg 3deg, rgba(255,255,255,.05) 3deg 6deg), ${cap}`, // taste-skill-ignore
   boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.4), inset 0 1.5px 1px rgba(255,255,255,.22), inset 0 -2px 3px rgba(0,0,0,.4)', // taste-skill-ignore
 });
 
 function Knob({
-  id, x, y, r, value, def, onChange, onInspect, label, aria, ink, cap, side, mark, bipolar, wheel, labelAt = 'below',
+  id, x, y, r, value, def, onChange, label, aria, ink, cap, side, mark, bipolar, wheel, labelAt = 'below',
 }: {
   id: string; x: number; y: number; r: number; value: number; def: number; onChange: (v: number) => void; onInspect?: (id: string) => void; label: string; aria: string; ink: string; cap: string; side: string; mark: string; bipolar?: boolean; wheel: WheelMap; labelAt?: 'below' | 'left' | 'right';
 }) {
@@ -346,22 +297,10 @@ function Knob({
         aria-valuemax={100}
         aria-valuenow={Math.round(value * 100)}
         data-ctl={id}
-        onPointerEnter={() => onInspect?.(id)}
-        onFocus={() => onInspect?.(id)}
         onPointerDown={(e) => {
-          onInspect?.(id);
-          if (e.pointerType === 'touch') return; // let page scroll freely on coarse touch unless dragged via dedicated bar or mouse
           e.stopPropagation();
           (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
           drag.current = { y: e.clientY, v: value };
-        }}
-        onClick={(e) => {
-          onInspect?.(id);
-          // Tap on mobile nudges between min / center / max gently for quick touch exploration
-          if ((e.nativeEvent as PointerEvent).pointerType === 'touch') {
-            const next = value < 0.35 ? 0.5 : value < 0.72 ? 0.85 : 0.2;
-            onChange(next);
-          }
         }}
         onPointerMove={(e) => {
           if (!drag.current) return;
@@ -394,9 +333,9 @@ function Knob({
         />
       </div>
       {labelAt === 'below' ? (
-        <Label x={x} y={y + r + 13} text={label} color={ink} size={8} />
+        <Label x={x} y={y + r + 14} text={label} color={ink} size={10} w={68} spacing="0.06em" />
       ) : (
-        <Label x={labelAt === 'left' ? x - r - 10 : x + r + 10} y={y} text={label} color={ink} size={8} w={54} align={labelAt === 'left' ? 'right' : 'left'} />
+        <Label x={labelAt === 'left' ? x - r - 11 : x + r + 11} y={y} text={label} color={ink} size={10} w={64} align={labelAt === 'left' ? 'right' : 'left'} spacing="0.06em" />
       )}
     </>
   );
@@ -462,11 +401,7 @@ function Fader({
         aria-valuemax={100}
         aria-valuenow={Math.round(value * 100)}
         data-ctl={id}
-        onPointerEnter={() => onInspect?.(id)}
-        onFocus={() => onInspect?.(id)}
         onPointerDown={(e) => {
-          onInspect?.(id);
-          if (e.pointerType === 'touch' && !horizontal) return; // avoid vertical scroll capture on phone vertical faders
           e.stopPropagation();
           (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
           const p = fromPointer(e);
@@ -491,7 +426,7 @@ function Fader({
           ...at(x, y, horizontal ? length + capW : capW + 6, horizontal ? capD + 6 : length + capW, 0.4),
           cursor: horizontal ? 'ew-resize' : 'ns-resize',
           outline: 'none',
-          touchAction: horizontal ? 'pan-y' : 'manipulation',
+          touchAction: 'none',
           borderRadius: 4,
         }}
       />
@@ -584,20 +519,10 @@ function Pad({
         tabIndex={0}
         aria-label={aria}
         aria-pressed={pressedState}
-        onPointerEnter={() => inspectKey && onInspect?.(inspectKey)}
-        onFocus={() => inspectKey && onInspect?.(inspectKey)}
         onPointerDown={(e) => {
-          if (inspectKey) onInspect?.(inspectKey);
+          e.stopPropagation();
           setDown(true);
-          if (e.pointerType !== 'touch') {
-            e.stopPropagation();
-            onPress();
-          }
-        }}
-        onClick={(e) => {
-          if ((e.nativeEvent as PointerEvent).pointerType === 'touch') {
-            onPress();
-          }
+          onPress();
         }}
         onPointerUp={() => setDown(false)}
         onPointerLeave={() => setDown(false)}
@@ -637,7 +562,6 @@ function Pad({
 
 export function DjConsoleHero({
   tracks,
-  quickCuts,
   bodyColor = '#0D0D10',
   panelColor = '#191920',
   accentColor = '#D91928',
@@ -648,7 +572,7 @@ export function DjConsoleHero({
   platterColor = '#D1D5DB',
   brandName = 'NICE',
   modelName = 'UNUSUAL-27',
-  size = 860,
+  size = 940,
   tilt = true,
   sound = true,
 }: DjConsoleHeroProps) {
@@ -665,8 +589,8 @@ export function DjConsoleHero({
   const lightPanel = luma(panel) > 140;
 
   // High legibility labels
-  const ink = lightPanel ? alpha([16, 16, 20], 0.92) : alpha(WHITE, 0.92);
-  const inkSoft = lightPanel ? alpha([16, 16, 20], 0.72) : alpha(WHITE, 0.72);
+  const ink = lightPanel ? alpha([12, 12, 16], 0.96) : alpha(WHITE, 0.96);
+  const inkSoft = lightPanel ? alpha([12, 12, 16], 0.84) : alpha(WHITE, 0.86);
   const lightKnob = luma(knob) > 150;
   const knobMark = lightKnob ? '#1b1b1e' : '#FFFFFF';
   const px = clamp(size, 300, 1700);
@@ -688,9 +612,6 @@ export function DjConsoleHero({
   const [master, setMaster] = React.useState(0.8);
   const [padMode, setPadMode] = React.useState<['cue' | 'jump', 'cue' | 'jump']>(['cue', 'cue']);
   const [lastCue, setLastCue] = React.useState<[number, number]>([-1, -1]);
-  const [toast, setToast] = React.useState<string | null>(null);
-  const [inspectId, setInspectId] = React.useState<string | null>(null);
-  const [showGuide, setShowGuide] = React.useState(false);
 
   // Drag-and-drop down into the console states
   const [draggingTrackIdx, setDraggingTrackIdx] = React.useState<number | null>(null);
@@ -721,7 +642,6 @@ export function DjConsoleHero({
   const vuRef = React.useRef<(HTMLDivElement | null)[][]>([[], []]);
   const ringRef = React.useRef<(HTMLDivElement | null)[]>([null, null]);
   const rafRef = React.useRef<number | null>(null);
-  const toastTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const visibleRef = React.useRef(true);
   const wheelMap = React.useRef<Record<string, (dir: number) => void>>({});
@@ -1050,12 +970,10 @@ export function DjConsoleHero({
   };
 
   const togglePlay = (i: number) => {
-    setInspectId(`play${i}`);
     setDeckPlaying(i, !decks.current[i].playing);
   };
 
   const cuePress = (i: number) => {
-    setInspectId(`cue${i}`);
     ensureAudio();
     const d = decks.current[i];
     if (d.playing) {
@@ -1072,7 +990,6 @@ export function DjConsoleHero({
   };
 
   const hotCue = (i: number, k: number) => {
-    setInspectId(`pad${i}`);
     ensureAudio();
     loops.current[i].on = false;
     seekBeat(i, HOT_CUES[k] * 4);
@@ -1082,7 +999,6 @@ export function DjConsoleHero({
   };
 
   const beatJump = (i: number, n: number) => {
-    setInspectId(`search${i}`);
     ensureAudio();
     const lp = loops.current[i];
     const p = posOf(i);
@@ -1094,7 +1010,6 @@ export function DjConsoleHero({
   };
 
   const loopToggle = (i: number) => {
-    setInspectId(`loop${i}`);
     ensureAudio();
     const lp = loops.current[i];
     if (lp.on) lp.on = false;
@@ -1106,7 +1021,6 @@ export function DjConsoleHero({
   };
 
   const loopSize = (i: number, f: number) => {
-    setInspectId(`loop${i}`);
     const lp = loops.current[i];
     lp.len = clamp(lp.len * f, 1, 32);
     if (lp.on) lp.start = Math.min(lp.start, LEN_BEATS - lp.len);
@@ -1128,17 +1042,10 @@ export function DjConsoleHero({
   };
 
   const sync = (i: number) => {
-    setInspectId(`sync${i}`);
     const j = 1 - i;
     const target = live.current.bpm[j] * (1 + live.current.pitch[j]);
     setPitchFor(i, target / live.current.bpm[i] - 1, true);
     setSynced((s) => (i === 0 ? [true, s[1]] : [s[0], true]));
-  };
-
-  const flash = (msg: string) => {
-    setToast(msg);
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 1900);
   };
 
   const triggerDropAnim = (i: 0 | 1) => {
@@ -1177,7 +1084,6 @@ export function DjConsoleHero({
     }
 
     triggerDropAnim(i);
-    flash(`Caricato su Deck ${i === 0 ? 'A' : 'B'}: ${tk.dateShort} · ${tk.songTitle}`);
 
     if (autoStart) {
       if (i === 0 && live.current.xfade > 0.35) setXfade(-0.55);
@@ -1198,7 +1104,6 @@ export function DjConsoleHero({
     setPitchFor(0, 0);
     setPitchFor(1, 0);
     setMaster(0.8);
-    flash('EQ, Filtro e Crossfader riportati al centro');
   };
 
   // Drag-from-selector down onto the DJ console (mouse pointer drag + native HTML5 fallback)
@@ -1261,9 +1166,7 @@ export function DjConsoleHero({
     return (Math.atan2(ny, nx) * 180) / Math.PI;
   };
   const onJogDown = (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
-    setInspectId(`jog${i}`);
     ensureAudio();
-    if (e.pointerType === 'touch') return; // Prevent trapping touch scroll on mobile jog
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     const d = decks.current[i];
@@ -1334,11 +1237,12 @@ export function DjConsoleHero({
     document.addEventListener('astro:before-preparation', stopAllAudio);
     return () => {
       document.removeEventListener('astro:before-preparation', stopAllAudio);
-      if (toastTimer.current) clearTimeout(toastTimer.current);
       if (dropTimer.current) clearTimeout(dropTimer.current);
       stopAllAudio();
     };
   }, []);
+
+  const stageRowRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const el = rootRef.current;
@@ -1351,17 +1255,33 @@ export function DjConsoleHero({
       });
       io.observe(el);
     }
+
+    const recalcFit = () => {
+      const rowEl = stageRowRef.current;
+      const wAvail = rowEl ? rowEl.clientWidth : el.clientWidth;
+      const vh = window.innerHeight || 800;
+      const isPhone = window.innerWidth <= 767;
+      // Reserve vertical chrome: header + track selector + bottom bar/padding so zero scroll is needed
+      const rowTop = rowEl ? rowEl.getBoundingClientRect().top : 220;
+      const bottomReserve = isPhone ? 128 : 28;
+      const hAvail = Math.max(190, vh - rowTop - bottomReserve);
+      const sideBtnReserve = isPhone ? 16 : 184; // leaves space beside console for Red "Azzera Mix"
+      const fitW = wAvail > 0 ? (wAvail - sideBtnReserve) / px : 1;
+      const fitH = hAvail / (px * STAGE_RATIO);
+      setFit(clamp(Math.min(1, fitW, fitH), 0.32, 1));
+    };
+
+    recalcFit();
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(([entry]) => {
-        const w = entry.contentRect.width;
-        setFit(w > 0 ? Math.min(1, (w - 16) / px) : 1);
-      });
+      ro = new ResizeObserver(recalcFit);
       ro.observe(el);
     }
+    window.addEventListener('resize', recalcFit);
     return () => {
       io?.disconnect();
       ro?.disconnect();
+      window.removeEventListener('resize', recalcFit);
     };
   }, [ensureLoop, px]);
 
@@ -1413,7 +1333,7 @@ export function DjConsoleHero({
   const capSide = mix(knob, BLACK, 0.35);
   const rubber = mix(panel, BLACK, 0.42);
   const rubberSide = mix(panel, BLACK, 0.62);
-  const kp = { ink, cap: knobCap, side: knobSide, mark: knobMark, wheel: wheelMap, onInspect: setInspectId } as const;
+  const kp = { ink, cap: knobCap, side: knobSide, mark: knobMark, wheel: wheelMap } as const;
 
   const setEqFor = (i: number, k: keyof Eq) => (v: number) =>
     setEq((prev) => {
@@ -1425,8 +1345,8 @@ export function DjConsoleHero({
   const zooms = React.useMemo(() => lib.map((tk) => zoomPath(tk, 20)), [lib]);
   const overviews = React.useMemo(() => lib.map((tk) => overviewPath(tk, 11)), [lib]);
 
-  const smallText = (txt: string, color: string, sz = 7.5) => (
-    <span style={{ font: `800 ${sz}px/1 ${FONT}`, letterSpacing: '0.08em', color, whiteSpace: 'nowrap' }}>{txt}</span>
+  const smallText = (txt: string, color: string, sz = 9.5) => (
+    <span style={{ font: `800 ${sz}px/1 ${FONT}`, letterSpacing: '0.06em', color, whiteSpace: 'nowrap' }}>{txt}</span>
   );
 
   const renderScreen = () => {
@@ -1658,40 +1578,15 @@ export function DjConsoleHero({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                font: `700 6.8px/14px ${FONT}`,
-                letterSpacing: '0.08em',
-                color: draggingTrackIdx != null ? lcdA(1) : lcdA(0.65),
+                font: `700 7.2px/14px ${FONT}`,
+                letterSpacing: '0.06em',
+                color: draggingTrackIdx != null ? lcdA(1) : lcdA(0.75),
               }}
             >
               {draggingTrackIdx != null
                 ? '↓ RILASCIA SU DECK A (SINISTRA) O DECK B (DESTRA)'
-                : '↓ TRASCINA UNA TRACCIA DALLA BARRA SOPRA PER MIXARLA QUI'}
+                : '↓ TRASCINA UNA SERATA DALLA BARRA SOPRA SUI PIATTI'}
             </div>
-
-            {toast && (
-              <div
-                role="status"
-                style={{
-                  ...ABS,
-                  left: 14,
-                  right: 14,
-                  top: 136,
-                  height: 28,
-                  borderRadius: 3,
-                  background: 'rgba(7,9,12,.94)',
-                  boxShadow: `inset 0 0 0 1px ${alpha(accent, 0.95)}`, // taste-skill-ignore
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  textAlign: 'center',
-                  font: `700 7.5px/1.2 ${FONT}`,
-                  color: lcdA(1),
-                  padding: '0 8px',
-                }}
-              >
-                {toast}
-              </div>
-            )}
 
             <div
               aria-hidden="true"
@@ -1731,28 +1626,28 @@ export function DjConsoleHero({
     const padX0 = mirror ? W - 271 : 104;
     const letter = i === 0 ? 'A' : 'B';
     const mode = padMode[i];
-    const small = { top: rubber, side: rubberSide, blinkName, onInspect: setInspectId } as const;
+    const small = { top: rubber, side: rubberSide, blinkName } as const;
 
     return (
       <React.Fragment key={i}>
-        <Label x={rowX0 + 18} y={40} text={`DECK ${letter}`} color={alpha(dc, 0.95)} size={9} align="left" w={56} />
-        <Label x={rowX0 + 165} y={24} text="SALTA 4 BEAT" color={inkSoft} size={7.5} w={96} />
-        <Pad x={rowX0 + 142} y={42} w={42} h={21} {...small} inspectKey={`search${i}`} onPress={() => beatJump(i, -4)} aria={`Salta indietro ${letter}`}>
-          {smallText('◀◀ −4', ink, 7)}
+        <Label x={rowX0 + 18} y={39} text={`DECK ${letter}`} color={alpha(dc, 0.98)} size={11} align="left" w={72} />
+        <Label x={rowX0 + 165} y={22} text="SALTA" color={ink} size={9.5} w={96} />
+        <Pad x={rowX0 + 142} y={42} w={44} h={24} {...small} onPress={() => beatJump(i, -4)} aria={`Salta indietro ${letter}`}>
+          {smallText('−4', ink, 11)}
         </Pad>
-        <Pad x={rowX0 + 188} y={42} w={42} h={21} {...small} inspectKey={`search${i}`} onPress={() => beatJump(i, 4)} aria={`Salta avanti ${letter}`}>
-          {smallText('+4 ▶▶', ink, 7)}
+        <Pad x={rowX0 + 188} y={42} w={44} h={24} {...small} onPress={() => beatJump(i, 4)} aria={`Salta avanti ${letter}`}>
+          {smallText('+4', ink, 11)}
         </Pad>
 
-        <Label x={rowX0 + 100} y={76} text="LOOP A CICLO" color={inkSoft} size={7.5} w={96} />
-        <Pad x={rowX0 + 36} y={94} w={74} h={22} {...small} inspectKey={`loop${i}`} glow={accent} lit={lp.on ? 1 : 0} blink={false} onPress={() => loopToggle(i)} aria={`Loop ${letter}`} pressedState={lp.on}>
-          {smallText(lp.on ? `ESCI LOOP` : `LOOP ${lp.len}`, lp.on ? alpha(accent, 1) : ink, 7)}
+        <Label x={rowX0 + 100} y={74} text="LOOP" color={ink} size={9.5} w={96} />
+        <Pad x={rowX0 + 36} y={95} w={76} h={25} {...small} glow={accent} lit={lp.on ? 1 : 0} blink={false} onPress={() => loopToggle(i)} aria={`Loop ${letter}`} pressedState={lp.on}>
+          {smallText(lp.on ? `ESCI` : `LOOP ${lp.len}`, lp.on ? alpha(accent, 1) : ink, 9.5)}
         </Pad>
-        <Pad x={rowX0 + 108} y={94} w={52} h={22} {...small} inspectKey={`loop${i}`} onPress={() => loopSize(i, 0.5)} aria={`Dimezza loop ${letter}`}>
-          {smallText('½×', ink, 8)}
+        <Pad x={rowX0 + 108} y={95} w={52} h={25} {...small} onPress={() => loopSize(i, 0.5)} aria={`Dimezza loop ${letter}`}>
+          {smallText('½×', ink, 11)}
         </Pad>
-        <Pad x={rowX0 + 168} y={94} w={52} h={22} {...small} inspectKey={`loop${i}`} onPress={() => loopSize(i, 2)} aria={`Raddoppia loop ${letter}`}>
-          {smallText('2×', ink, 8)}
+        <Pad x={rowX0 + 168} y={95} w={52} h={25} {...small} onPress={() => loopSize(i, 2)} aria={`Raddoppia loop ${letter}`}>
+          {smallText('2×', ink, 11)}
         </Pad>
 
         {/* Platter Drop Target Outline during Drag */}
@@ -1816,15 +1711,13 @@ export function DjConsoleHero({
           aria-valuemax={LEN_BEATS}
           aria-valuenow={Math.round(pos)}
           aria-valuetext={`Battuta ${Math.floor(pos / 4) + 1}`}
-          onPointerEnter={() => setInspectId(`jog${i}`)}
-          onFocus={() => setInspectId(`jog${i}`)}
           onPointerDown={onJogDown(i)}
           onPointerMove={onJogMove(i)}
           onPointerUp={onJogUp(i)}
           onPointerCancel={onJogUp(i)}
           onKeyDown={onJogKey(i)}
           className={isDropping ? 'dj-platter-snap' : undefined}
-          style={{ ...at(jx, jy, JOG_R * 2, JOG_R * 2, 14), borderRadius: '50%', cursor: 'grab', outline: 'none', touchAction: 'manipulation', overflow: 'hidden' }}
+          style={{ ...at(jx, jy, JOG_R * 2, JOG_R * 2, 14), borderRadius: '50%', cursor: 'grab', outline: 'none', touchAction: 'none', overflow: 'hidden' }}
         >
           <div
             ref={(el) => { platterRef.current[i] = el; }}
@@ -1884,9 +1777,9 @@ export function DjConsoleHero({
           </div>
         </div>
 
-        <Label x={tempoX} y={138} text="TEMPO" color={ink} size={8} />
-        <Label x={tempoX} y={150} text="−8%" color={inkSoft} size={7} />
-        <Label x={tempoX} y={378} text="+8%" color={inkSoft} size={7} />
+        <Label x={tempoX} y={134} text="TEMPO" color={ink} size={10} w={60} />
+        <Label x={tempoX} y={148} text="−8%" color={inkSoft} size={9} />
+        <Label x={tempoX} y={378} text="+8%" color={inkSoft} size={9} />
         <Fader
           id={`tempo${i}`}
           x={tempoX}
@@ -1894,7 +1787,6 @@ export function DjConsoleHero({
           length={208}
           value={0.5 - pitch[i] / (PITCH_RANGE * 2)}
           onChange={(v) => setPitchFor(i, (0.5 - v) * PITCH_RANGE * 2)}
-          onInspect={setInspectId}
           aria={`Tempo ${letter}`}
           step={0.0125}
           def={0.5}
@@ -1908,48 +1800,47 @@ export function DjConsoleHero({
           capD={15}
           ticks={17}
         />
-        <Pad x={tempoX} y={404} w={44} h={20} {...small} inspectKey={`sync${i}`} glow={dc} lit={synced[i] ? 1 : 0} onPress={() => sync(i)} aria={`Sync BPM ${letter}`} pressedState={synced[i]}>
-          {smallText('SYNC', synced[i] ? alpha(dc, 1) : ink, 7.5)}
+        <Pad x={tempoX} y={405} w={48} h={24} {...small} glow={dc} lit={synced[i] ? 1 : 0} onPress={() => sync(i)} aria={`Sync BPM ${letter}`} pressedState={synced[i]}>
+          {smallText('SYNC', synced[i] ? alpha(dc, 1) : ink, 9.5)}
         </Pad>
 
-        <Pad x={tX} y={456} w={48} h={48} round {...small} inspectKey={`cue${i}`} glow={[245, 190, 60]} lit={isPlaying ? 0.35 : 1} blink={!isPlaying && !atCue} onPress={() => cuePress(i)} aria={`Cue torna all'inizio ${letter}`}>
-          {smallText('CUE', 'rgb(255,204,77)', 9.5)}
-          {smallText('INIZIO', 'rgba(255,204,77,0.85)', 5.5)}
+        <Pad x={tX} y={456} w={50} h={50} round {...small} glow={[245, 190, 60]} lit={isPlaying ? 0.35 : 1} blink={!isPlaying && !atCue} onPress={() => cuePress(i)} aria={`Cue torna all'inizio ${letter}`}>
+          {smallText('CUE', 'rgb(255,212,92)', 12.5)}
         </Pad>
-        <Pad x={tX} y={516} w={54} h={54} round {...small} inspectKey={`play${i}`} glow={accent} lit={isPlaying ? 1 : 0.9} blink={!isPlaying} onPress={() => togglePlay(i)} aria={isPlaying ? `Pausa Deck ${letter}` : `Play Deck ${letter}`} pressedState={isPlaying}>
+        <Pad x={tX} y={518} w={56} h={56} round {...small} glow={accent} lit={isPlaying ? 1 : 0.9} blink={!isPlaying} onPress={() => togglePlay(i)} aria={isPlaying ? `Pausa Deck ${letter}` : `Play Deck ${letter}`} pressedState={isPlaying}>
           <svg width={20} height={12} viewBox="0 0 20 12" aria-hidden="true">
-            <path d="M1 1 L9 6 L1 11 Z" fill={alpha(WHITE, 0.96)} />
-            <rect x={12} y={1} width={2.8} height={10} fill={alpha(WHITE, 0.96)} />
-            <rect x={16.5} y={1} width={2.8} height={10} fill={alpha(WHITE, 0.96)} />
+            <path d="M1 1 L9 6 L1 11 Z" fill={alpha(WHITE, 0.98)} />
+            <rect x={12} y={1} width={2.8} height={10} fill={alpha(WHITE, 0.98)} />
+            <rect x={16.5} y={1} width={2.8} height={10} fill={alpha(WHITE, 0.98)} />
           </svg>
-          {smallText(isPlaying ? 'PAUSA' : 'PLAY', alpha(WHITE, 0.96), 6.5)}
+          {smallText(isPlaying ? 'PAUSA' : 'PLAY', alpha(WHITE, 0.98), 9)}
         </Pad>
 
         {(['cue', 'jump'] as const).map((m, k) => (
-          <Pad key={m} x={padX0 + 41 + k * 85} y={422} w={82} h={19} {...small} inspectKey={`pad${i}`} glow={dc} lit={mode === m ? 0.8 : 0} onPress={() => setPadMode((pm) => (i === 0 ? [m, pm[1]] : [pm[0], m]))} aria={`Modalità pad ${m === 'cue' ? 'Punti chiave' : 'Salta tempo'} ${letter}`} pressedState={mode === m}>
-            {smallText(m === 'cue' ? 'PUNTI BRANO' : 'SALTA BEAT', mode === m ? alpha(dc, 1) : ink, 6.8)}
+          <Pad key={m} x={padX0 + 41 + k * 85} y={422} w={82} h={22} {...small} glow={dc} lit={mode === m ? 0.8 : 0} onPress={() => setPadMode((pm) => (i === 0 ? [m, pm[1]] : [pm[0], m]))} aria={`Modalità pad ${m === 'cue' ? 'Punti chiave' : 'Salta tempo'} ${letter}`} pressedState={mode === m}>
+            {smallText(m === 'cue' ? 'HOT CUE' : 'SALTA', mode === m ? alpha(dc, 1) : ink, 9.5)}
           </Pad>
         ))}
 
         {Array.from({ length: 8 }, (_, k) => {
           const x = padX0 + 19 + (k % 4) * 43;
-          const y = 458 + Math.floor(k / 4) * 44;
+          const y = 459 + Math.floor(k / 4) * 45;
           if (mode === 'cue') {
             const bar = HOT_CUES[k];
             const c = SECTION_RGB[sectionOf(bar)];
             const active = lastCue[i] === k;
             return (
-              <Pad key={`c${k}`} x={x} y={y} w={39} h={38} top={active ? mix(c, WHITE, 0.14) : mix(c, BLACK, 0.6)} side={mix(c, BLACK, 0.8)} glow={c} lit={active ? 0.95 : 0.35} onPress={() => hotCue(i, k)} onInspect={setInspectId} inspectKey={`pad${i}`} aria={`Salta punto ${k + 1} (${SECTION_NAMES[sectionOf(bar)]}) deck ${letter}`} blinkName={blinkName}>
-                {smallText(String(k + 1), active ? alpha(BLACK, 0.9) : alpha(WHITE, 0.95), 9.5)}
-                {smallText(SECTION_NAMES[sectionOf(bar)], active ? alpha(BLACK, 0.8) : alpha(WHITE, 0.82), 5.6)}
+              <Pad key={`c${k}`} x={x} y={y} w={40} h={40} top={active ? mix(c, WHITE, 0.14) : mix(c, BLACK, 0.6)} side={mix(c, BLACK, 0.8)} glow={c} lit={active ? 0.95 : 0.38} onPress={() => hotCue(i, k)} aria={`Salta punto ${k + 1} (${SECTION_NAMES[sectionOf(bar)]}) deck ${letter}`} blinkName={blinkName}>
+                {smallText(String(k + 1), active ? alpha(BLACK, 0.95) : alpha(WHITE, 0.98), 12.5)}
+                {smallText(SECTION_NAMES[sectionOf(bar)], active ? alpha(BLACK, 0.85) : alpha(WHITE, 0.92), 7.2)}
               </Pad>
             );
           }
           const n = JUMPS[k];
           return (
-            <Pad key={`j${k}`} x={x} y={y} w={39} h={38} top={mix(dc, BLACK, 0.62)} side={mix(dc, BLACK, 0.82)} glow={dc} lit={0.4} onPress={() => beatJump(i, n)} onInspect={setInspectId} inspectKey={`pad${i}`} aria={`Salta ${n > 0 ? 'avanti' : 'indietro'} ${Math.abs(n)} beat deck ${letter}`} blinkName={blinkName}>
-              {smallText(n < 0 ? `◀ ${-n}` : `${n} ▶`, alpha(WHITE, 0.95), 8.5)}
-              {smallText('BEAT', alpha(WHITE, 0.78), 5.6)}
+            <Pad key={`j${k}`} x={x} y={y} w={40} h={40} top={mix(dc, BLACK, 0.62)} side={mix(dc, BLACK, 0.82)} glow={dc} lit={0.4} onPress={() => beatJump(i, n)} aria={`Salta ${n > 0 ? 'avanti' : 'indietro'} ${Math.abs(n)} beat deck ${letter}`} blinkName={blinkName}>
+              {smallText(n < 0 ? `◀ ${-n}` : `${n} ▶`, alpha(WHITE, 0.98), 10.5)}
+              {smallText('BEAT', alpha(WHITE, 0.88), 7.5)}
             </Pad>
           );
         })}
@@ -1975,9 +1866,9 @@ export function DjConsoleHero({
             pointerEvents: 'none',
           }}
         />
-        <Label x={MIX_C - 85} y={226} text="CANALE A" color={alpha(deckC[0], 0.95)} size={8.5} w={76} />
-        <Label x={MIX_C} y={226} text="MIXER" color={inkSoft} size={7.5} w={60} />
-        <Label x={MIX_C + 85} y={226} text="CANALE B" color={alpha(deckC[1], 0.95)} size={8.5} w={76} />
+        <Label x={MIX_C - 85} y={226} text="CH A" color={alpha(deckC[0], 0.98)} size={10.5} w={76} />
+        <Label x={MIX_C} y={226} text="MIXER" color={ink} size={9.5} w={68} />
+        <Label x={MIX_C + 85} y={226} text="CH B" color={alpha(deckC[1], 0.98)} size={10.5} w={76} />
 
         {[0, 1].map((i) => {
           const x = chX[i];
@@ -1990,14 +1881,14 @@ export function DjConsoleHero({
               <Knob id={`hi${i}`} x={x} y={306} r={13} value={e.hi} def={0.5} onChange={setEqFor(i, 'hi')} label="ALTI" aria={`Alti EQ ${letter}`} bipolar labelAt={lblSide} {...kp} />
               <Knob id={`mid${i}`} x={x} y={346} r={13} value={e.mid} def={0.5} onChange={setEqFor(i, 'mid')} label="MEDI" aria={`Medi EQ ${letter}`} bipolar labelAt={lblSide} {...kp} />
               <Knob id={`low${i}`} x={x} y={386} r={13} value={e.low} def={0.5} onChange={setEqFor(i, 'low')} label="BASSI" aria={`Bassi EQ ${letter}`} bipolar labelAt={lblSide} {...kp} />
-              <Knob id={`color${i}`} x={x} y={428} r={14} value={e.color} def={0.5} onChange={setEqFor(i, 'color')} onInspect={setInspectId} label="FILTRO" aria={`Filtro club ${letter}`} bipolar labelAt={lblSide} ink={ink} cap={mix(deckC[i], BLACK, 0.35)} side={mix(deckC[i], BLACK, 0.65)} mark={alpha(WHITE, 0.95)} wheel={wheelMap} />
-              <Fader id={`ch${i}`} x={x} y={506} length={70} value={faders[i]} onChange={(v) => setFaders((f) => (i === 0 ? [v, f[1]] : [f[0], v]))} onInspect={setInspectId} aria={`Volume canale ${letter}`} step={0.05} def={0.88} cap={knobCap} capSide={capSide} line={alpha(WHITE, 0.95)} ink={ink} slot={slot} wheel={wheelMap} capW={28} capD={14} />
-              <Label x={x} y={553} text={`VOL ${letter}`} color={inkSoft} size={7} w={48} />
+              <Knob id={`color${i}`} x={x} y={428} r={14} value={e.color} def={0.5} onChange={setEqFor(i, 'color')} label="FILTRO" aria={`Filtro club ${letter}`} bipolar labelAt={lblSide} ink={ink} cap={mix(deckC[i], BLACK, 0.35)} side={mix(deckC[i], BLACK, 0.65)} mark={alpha(WHITE, 0.95)} wheel={wheelMap} />
+              <Fader id={`ch${i}`} x={x} y={506} length={70} value={faders[i]} onChange={(v) => setFaders((f) => (i === 0 ? [v, f[1]] : [f[0], v]))} aria={`Volume canale ${letter}`} step={0.05} def={0.88} cap={knobCap} capSide={capSide} line={alpha(WHITE, 0.95)} ink={ink} slot={slot} wheel={wheelMap} capW={28} capD={14} />
+              <Label x={x} y={554} text={`VOL ${letter}`} color={ink} size={9.5} w={56} />
             </React.Fragment>
           );
         })}
 
-        <Label x={MIX_C} y={252} text="LIVELLO" color={inkSoft} size={7} />
+        <Label x={MIX_C} y={252} text="LIVELLO" color={ink} size={8.5} w={68} />
         {[0, 1].map((i) => (
           <React.Fragment key={i}>
             {Array.from({ length: 10 }, (_, k) => {
@@ -2019,22 +1910,21 @@ export function DjConsoleHero({
             })}
           </React.Fragment>
         ))}
-        <Label x={MIX_C - 8} y={405} text="A" color={alpha(deckC[0], 0.95)} size={7} w={12} />
-        <Label x={MIX_C + 8} y={405} text="B" color={alpha(deckC[1], 0.95)} size={7} w={12} />
+        <Label x={MIX_C - 8} y={405} text="A" color={alpha(deckC[0], 0.98)} size={9} w={14} />
+        <Label x={MIX_C + 8} y={405} text="B" color={alpha(deckC[1], 0.98)} size={9} w={14} />
 
-        <Knob id="master" x={MIX_C} y={442} r={13} value={master} def={0.8} onChange={setMaster} onInspect={setInspectId} label="MASTER" aria="Volume generale" ink={ink} cap={mix(accent, BLACK, 0.2)} side={mix(accent, BLACK, 0.55)} mark={alpha(WHITE, 0.95)} wheel={wheelMap} />
-        <Label x={MIX_C} y={495} text={brandName.slice(0, 12)} color={alpha(WHITE, 0.95)} size={14} weight={900} spacing="0.03em" w={150} />
-        <Label x={MIX_C} y={511} text="CROSSFADER A ↔ B" color={inkSoft} size={7} w={128} />
+        <Knob id="master" x={MIX_C} y={442} r={13} value={master} def={0.8} onChange={setMaster} label="MASTER" aria="Volume generale" ink={ink} cap={mix(accent, BLACK, 0.2)} side={mix(accent, BLACK, 0.55)} mark={alpha(WHITE, 0.95)} wheel={wheelMap} />
+        <Label x={MIX_C} y={497} text={brandName.slice(0, 12)} color={alpha(WHITE, 0.98)} size={14} weight={900} spacing="0.03em" w={150} />
+        <Label x={MIX_C} y={514} text="CROSSFADER" color={ink} size={9} w={128} />
 
-        <Label x={MIX_C - 78} y={560} text="A" color={alpha(deckC[0], 0.95)} size={8.5} w={14} weight={900} />
-        <Label x={MIX_C + 78} y={560} text="B" color={alpha(deckC[1], 0.95)} size={8.5} w={14} weight={900} />
-        <Fader id="xfade" x={MIX_C} y={560} length={128} horizontal value={(xfade + 1) / 2} onChange={(v) => setXfade(v * 2 - 1)} onInspect={setInspectId} aria="Crossfader A B" step={0.05} def={0.5} cap={knobCap} capSide={capSide} line={alpha(WHITE, 0.95)} ink={ink} slot={slot} wheel={wheelMap} capW={14} capD={26} ticks={11} />
+        <Label x={MIX_C - 82} y={560} text="A" color={alpha(deckC[0], 0.98)} size={11} w={18} weight={900} />
+        <Label x={MIX_C + 82} y={560} text="B" color={alpha(deckC[1], 0.98)} size={11} w={18} weight={900} />
+        <Fader id="xfade" x={MIX_C} y={560} length={128} horizontal value={(xfade + 1) / 2} onChange={(v) => setXfade(v * 2 - 1)} aria="Crossfader A B" step={0.05} def={0.5} cap={knobCap} capSide={capSide} line={alpha(WHITE, 0.95)} ink={ink} slot={slot} wheel={wheelMap} capW={14} capD={26} ticks={11} />
       </>
     );
   };
 
   const anyPlaying = playing[0] || playing[1];
-  const activeHint = inspectId ? CONTROL_HELP[inspectId] : null;
   const draggingTrack = draggingTrackIdx != null ? lib[draggingTrackIdx] : null;
 
   const scrollCrate = (dir: number) => {
@@ -2053,19 +1943,6 @@ export function DjConsoleHero({
       className="dj-console-shell"
     >
       <style>{`@keyframes ${blinkName}{0%,55%{opacity:1}56%,100%{opacity:.4}}`}</style>
-
-      {/* Custom angled section cuts linking to dedicated SEO pages */}
-      <nav className="dj-cuts" aria-label="Pagine del club">
-        {quickCuts.map((cut) => (
-          <a key={cut.href} href={cut.href} className="dj-cut">
-            <span className="dj-cut__notch" aria-hidden="true" />
-            <span className="dj-cut__text">
-              <strong>{cut.label}</strong>
-              {cut.hint && <span className="dj-cut__hint">{cut.hint}</span>}
-            </span>
-          </a>
-        ))}
-      </nav>
 
       {/* Intuitive Track Selector ABOVE Console (Drag down to Deck A/B OR Tap) */}
       <section className="dj-selector-wrap" aria-label="Selettore serate e brani">
@@ -2154,40 +2031,41 @@ export function DjConsoleHero({
         </div>
       </section>
 
-      {/* 3D Console Stage (scroll-safe on touch, full drop zone on desktop) */}
-      <div
-        ref={stageRef}
-        className={`dj-stage ${draggingTrackIdx != null ? 'is-dragging-over' : ''}`}
-        style={{
-          width: px * fit,
-          height: px * fit * STAGE_RATIO,
-          perspective: `${Math.round(2600 * s)}px`,
-          perspectiveOrigin: '50% 25%',
-          touchAction: 'pan-y',
-        }}
-        onPointerMove={onPointerMove}
-        onPointerLeave={onPointerLeave}
-        onDragOver={(e) => {
-          e.preventDefault();
-          const st = stageRef.current?.getBoundingClientRect();
-          if (st) {
-            setHoverDropDeck(e.clientX < st.left + st.width / 2 ? 0 : 1);
-          }
-        }}
-        onDragLeave={() => setHoverDropDeck(null)}
-        onDrop={(e) => {
-          e.preventDefault();
-          const st = stageRef.current?.getBoundingClientRect();
-          const raw = e.dataTransfer?.getData('text/plain');
-          const idx = raw ? parseInt(raw, 10) : draggingTrackIdx;
-          if (st && idx != null && Number.isFinite(idx) && lib[idx]) {
-            const dropDeck: 0 | 1 = e.clientX < st.left + st.width / 2 ? 0 : 1;
-            loadDeck(dropDeck, idx, true);
-          }
-          setDraggingTrackIdx(null);
-          setHoverDropDeck(null);
-        }}
-      >
+      {/* Console + Red "Azzera Mix" Button Beside It (Fixed Non-Scrolling Console Screen) */}
+      <div ref={stageRowRef} className="dj-console-stage-row">
+        <div
+          ref={stageRef}
+          className={`dj-stage ${draggingTrackIdx != null ? 'is-dragging-over' : ''}`}
+          style={{
+            width: px * fit,
+            height: px * fit * STAGE_RATIO,
+            perspective: `${Math.round(2600 * s)}px`,
+            perspectiveOrigin: '50% 25%',
+            touchAction: 'none',
+          }}
+          onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
+          onDragOver={(e) => {
+            e.preventDefault();
+            const st = stageRef.current?.getBoundingClientRect();
+            if (st) {
+              setHoverDropDeck(e.clientX < st.left + st.width / 2 ? 0 : 1);
+            }
+          }}
+          onDragLeave={() => setHoverDropDeck(null)}
+          onDrop={(e) => {
+            e.preventDefault();
+            const st = stageRef.current?.getBoundingClientRect();
+            const raw = e.dataTransfer?.getData('text/plain');
+            const idx = raw ? parseInt(raw, 10) : draggingTrackIdx;
+            if (st && idx != null && Number.isFinite(idx) && lib[idx]) {
+              const dropDeck: 0 | 1 = e.clientX < st.left + st.width / 2 ? 0 : 1;
+              loadDeck(dropDeck, idx, true);
+            }
+            setDraggingTrackIdx(null);
+            setHoverDropDeck(null);
+          }}
+        >
         <div
           ref={sceneRef}
           style={{
@@ -2333,118 +2211,12 @@ export function DjConsoleHero({
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Smartphone Thumb-Friendly Touch Dock (<768px only) */}
-      <div className="dj-touch-dock" aria-label="Comandi rapidi touch">
-        <button
-          type="button"
-          className={`dj-touch-btn ${playing[0] ? 'is-active' : ''}`}
-          onClick={() => togglePlay(0)}
-          aria-pressed={playing[0]}
-        >
-          {playing[0] ? (
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-              <rect x="2" y="1.5" width="3" height="9" fill="currentColor" />
-              <rect x="7" y="1.5" width="3" height="9" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M2.5 1.5 L10.5 6 L2.5 10.5 Z" fill="currentColor" />
-            </svg>
-          )}
-          <span>{playing[0] ? 'Pausa Deck A' : 'Play Deck A'}</span>
-        </button>
-        <button
-          type="button"
-          className={`dj-touch-btn ${playing[1] ? 'is-b-active' : ''}`}
-          onClick={() => togglePlay(1)}
-          aria-pressed={playing[1]}
-        >
-          {playing[1] ? (
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-              <rect x="2" y="1.5" width="3" height="9" fill="currentColor" />
-              <rect x="7" y="1.5" width="3" height="9" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M2.5 1.5 L10.5 6 L2.5 10.5 Z" fill="currentColor" />
-            </svg>
-          )}
-          <span>{playing[1] ? 'Pausa Deck B' : 'Play Deck B'}</span>
-        </button>
-
-        <label className="dj-touch-slider">
-          <span className="dj-touch-slider__meta">
-            <span>Mix A ↔ B</span>
-            <span className="nums">{xfade < -0.2 ? 'Deck A' : xfade > 0.2 ? 'Deck B' : 'Centro'}</span>
-          </span>
-          <input
-            type="range"
-            min={-1}
-            max={1}
-            step={0.05}
-            value={xfade}
-            aria-label="Crossfader A e B"
-            onChange={(e) => setXfade(parseFloat(e.target.value))}
-          />
-        </label>
-
-        <label className="dj-touch-slider">
-          <span className="dj-touch-slider__meta">
-            <span>Filtro Club A</span>
-            <span className="nums">{eq[0].color < 0.45 ? 'Bassi' : eq[0].color > 0.55 ? 'Alti' : 'Neutro'}</span>
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.02}
-            value={eq[0].color}
-            aria-label="Filtro club Deck A"
-            onChange={(e) => setEqFor(0, 'color')(parseFloat(e.target.value))}
-          />
-        </label>
-      </div>
-
-      {/* Quiet Live Control Inspector Strip ("Cosa fa") + Non-Intrusive Legend Toggle */}
-      <div className="dj-inspector">
-        <p className="dj-inspector__text" aria-live="polite">
-          {activeHint ? (
-            <>
-              <strong>{activeHint.title}:</strong> {activeHint.desc}
-            </>
-          ) : (
-            <>
-              <strong>Console interattiva:</strong> tocca un controllo per leggere cosa fa, o premi <strong>PLAY</strong> sui piatti.
-            </>
-          )}
-        </p>
-        <div className="dj-inspector__actions">
-          <button type="button" className="dj-inspector__btn" onClick={resetMix}>
-            Azzera Mix
-          </button>
-          <button
-            type="button"
-            className={`dj-inspector__btn ${showGuide ? 'is-on' : ''}`}
-            aria-expanded={showGuide}
-            onClick={() => setShowGuide((g) => !g)}
-          >
-            {showGuide ? 'Chiudi guida' : 'Legenda tasti'}
-          </button>
         </div>
-      </div>
 
-      {showGuide && (
-        <div className="dj-legend-grid" role="region" aria-label="Legenda comandi console">
-          {QUICK_LEGEND.map((item) => (
-            <div key={item.name} className="dj-legend-item">
-              <strong>{item.name}</strong>
-              <span>{item.text}</span>
-            </div>
-          ))}
-        </div>
-      )}
+        <button type="button" className="button dj-reset-btn" onClick={resetMix}>
+          Azzera Mix
+        </button>
+      </div>
 
       {/* Floating Ghost Pill when dragging a track down onto the console */}
       {draggingTrack && dragGhostPos && (
