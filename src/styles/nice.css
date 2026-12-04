@@ -1394,3 +1394,29 @@ html:has(.console-hero-lock) body {
     grid-column: span 12;
   }
 }
+
+@media (max-width: 47.99em) and (max-height: 40em) {
+  .hero--console-only {
+    padding-top: 0.25rem;
+    padding-bottom: max(4.35rem, calc(4.15rem + env(safe-area-inset-bottom, 0px)));
+  }
+
+  .dj-console-shell {
+    gap: 0.3rem;
+  }
+
+  .dj-selector-wrap {
+    padding: 0.38rem 0.55rem;
+    gap: 0.3rem;
+  }
+
+  .dj-disc {
+    min-height: 3.15rem;
+    padding: 0.3rem 0.5rem;
+    gap: 0.06rem;
+  }
+
+  .dj-console-stage-row {
+    gap: 0.35rem;
+  }
+}

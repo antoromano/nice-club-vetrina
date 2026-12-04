@@ -1244,7 +1244,7 @@ export function DjConsoleHero({
 
   const stageRowRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return;
     let io: IntersectionObserver | null = null;
@@ -1261,21 +1261,25 @@ export function DjConsoleHero({
       const wAvail = rowEl ? rowEl.clientWidth : el.clientWidth;
       const vh = window.innerHeight || 800;
       const isPhone = window.innerWidth <= 767;
-      // Reserve vertical chrome: header + track selector + bottom bar/padding so zero scroll is needed
       const rowTop = rowEl ? rowEl.getBoundingClientRect().top : 220;
-      const bottomReserve = isPhone ? 128 : 28;
-      const hAvail = Math.max(190, vh - rowTop - bottomReserve);
-      const sideBtnReserve = isPhone ? 16 : 184; // leaves space beside console for Red "Azzera Mix"
+      // Compute exact space available inside rowEl so .dj-stage + stacked mobile button never overlap selector or bottom bar
+      const bottomEdgeReserve = isPhone ? 76 : 24;
+      const hFromViewport = Math.max(96, vh - rowTop - bottomEdgeReserve - (isPhone ? 58 : 0));
+      const hFromRow = rowEl && rowEl.clientHeight > 60 ? rowEl.clientHeight - (isPhone ? 60 : 8) : hFromViewport;
+      const hAvail = Math.max(96, Math.min(hFromViewport, hFromRow));
+      const sideBtnReserve = isPhone ? 10 : 188; // leaves space beside console for Red "Azzera Mix"
       const fitW = wAvail > 0 ? (wAvail - sideBtnReserve) / px : 1;
       const fitH = hAvail / (px * STAGE_RATIO);
-      setFit(clamp(Math.min(1, fitW, fitH), 0.32, 1));
+      setFit(clamp(Math.min(1, fitW, fitH), 0.24, 1));
     };
 
     recalcFit();
+    void document.fonts?.ready?.then(recalcFit);
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(recalcFit);
       ro.observe(el);
+      if (stageRowRef.current) ro.observe(stageRowRef.current);
     }
     window.addEventListener('resize', recalcFit);
     return () => {
